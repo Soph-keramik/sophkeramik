@@ -1,3 +1,64 @@
+/* reset */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  interpolate-size: allow-keywords;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+label {
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  font-size: max(1em, 16px);
+}
+
+textarea {
+  resize: none;
+  min-height: 4lh;
+}
+
+legend {
+  padding: 0;
+}
+
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
 /* styling */
 
 /***** Generelt *****/
@@ -105,6 +166,47 @@ h4 {
   line-height: var(--lineheight);
 }
 
+/* Mobil CTA-knapper */
+.læsmere-knap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  color: var(--varmelfenbenshvid50);
+  background-color: var(--morkhindbaerrod800);
+  text-decoration: none;
+}
+.instagram-knap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  color: var(--varmelfenbenshvid50);
+  background-color: var(--morkhindbaerrod800);
+  text-decoration: none;
+}
+.købprodukt-knap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  color: var(--sort100);
+  border: 3px solid var(--stovetbla800);
+  background-color: var(--varmelfenbenshvid50);
+  text-decoration: none;
+}
+.se-produkt-knap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 3rem;
+  padding: 0.8rem 1.5rem;
+  color: var(--varmelfenbenshvid50);
+  background-color: var(--stovetbla800);
+  text-decoration: none;
+}
+
+/********* DESKTOP **********/
 @media (min-width: 800px) {
   /* Desktop font */
 
@@ -154,5 +256,23 @@ h4 {
     font-weight: normal;
     font-style: normal;
     line-height: var(--lineheight);
+  }
+  /* CTA - knapper */
+
+  .købprodukt-knap {
+    width: 9rem;
+    height: 3rem;
+  }
+  .se-produkt-knap {
+    width: 9rem;
+    height: 3rem;
+  }
+  .læsmere-knap {
+    width: 18rem;
+    height: 3rem;
+  }
+  .instagram-knap {
+    width: 19rem;
+    height: 3rem;
   }
 }
