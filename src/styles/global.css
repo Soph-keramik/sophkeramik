@@ -118,7 +118,7 @@ select,
 
 /* Mobil fonte */
 h1 {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Caveat", cursive;
   font-size: var(--h1-font-size);
   font-weight: bold;
   font-style: normal;
@@ -126,7 +126,7 @@ h1 {
 }
 
 h2 {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Caveat", cursive;
   font-size: var(--h2-font-size);
   font-weight: bold;
   font-style: normal;
@@ -134,7 +134,7 @@ h2 {
 }
 
 h3 {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Caveat", cursive;
   font-size: var(--h3-font-size);
   font-weight: bold;
   font-style: normal;
@@ -142,7 +142,7 @@ h3 {
 }
 
 h4 {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Caveat", cursive;
   font-size: var(--h4-font-size);
   font-weight: normal;
   font-style: normal;
