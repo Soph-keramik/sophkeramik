@@ -111,6 +111,9 @@ select,
   --lineheight: 120%;
 }
 
+body {
+  background-color: var(--varmelfenbenshvid50);
+}
 /* gradient */
 .gradientbla {
   background-image: linear-gradient(180deg, var(--stovetbla400), var(--varmelfenbenshvid50));

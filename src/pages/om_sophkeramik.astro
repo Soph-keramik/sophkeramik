@@ -5,54 +5,152 @@ import { Image } from "astro:assets";
 import potræt from "../assets/omsophkeramik/potraet.webp";
 import navn from "../assets/svg-filer/Sophiapalm.svg";
 import sloejfe from "../assets/svg-filer/sloejfe.svg";
+import workshop from "../assets/omsophkeramik/workshop.webp";
 
 ---
 <Pagelayout title="Om Soph.keramik">
 
 <section>
 <h1>Soph.keramik</h1>
-<Image src={potræt} alt="Soph.keramik" />
-<div class="svgfiler">
+<Image src={potræt} alt="Soph.keramik" class="portraet" /><div class="svgfiler">
 <Image src={navn} alt="Soph.keramik" class="navn"/>
 <Image src={sloejfe} alt="Soph.keramik" class="sloejfe"/>
 </div>
 </section>
+<section class="minhistorie">
+    <h2>Min historie</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+</section>
+
+<section class="workshops">
+    <h2>Workshops</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+
+    <Image src={workshop} alt="Soph.keramik" class="navn"/>
+</section>
+
+<section>
+
+</section>
 </Pagelayout>
 <style>
-
-h1{
+h1 {
     text-align: center;
     margin-block: 2rem;
-    
 }
-img{
+
+/* Portræt */
+.portraet {
     width: 70%;
-margin-inline: auto;  
-  display: block;
-    height: auto;  
+    margin-inline: auto;
+    display: block;
+    height: auto;
+}
 
-
-}   
-
-.svgfiler{
+/* SVG-filer */
+.svgfiler {
     display: flex;
-  justify-content:space-between ;
-    gap: 6rem;
+    justify-content: space-between;
+    gap: 1rem;
     margin-top: 0;
     align-items: start;
 }
 
-.navn{
-    transform: rotate(20px);
+.navn {
     width: 30%;
     margin-left: 2%;
-
-
+    margin-bottom: 0;
 }
-.sloejfe{
+
+.sloejfe {
     width: 50%;
     margin-right: 2%;
-
+    margin-bottom: 0;
 }
 
+/* Min historie */
+.minhistorie {
+    background-color: var(--utbrandtsierra200);
+    padding: 4rem;
+    margin-top: 0;
+}
+
+.minhistorie h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.minhistorie p {
+    margin-inline: auto;
+}
+
+/* Workshops */
+.workshops {
+    background-color: var(--varmelfenbenshvid50);
+    padding: 4rem;
+}
+
+.workshops h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.workshops img {
+    width: 70%;
+    margin-inline: auto;
+    margin-block: 2rem;
+    display: block;
+    height: auto;
+}
+
+.workshops p {
+    margin-inline: auto;
+}
+@media (min-width: 800px) {
+
+    h1{
+        font-size: 8rem;
+    }
+    .portraet {
+        width: 40%;
+        margin-inline: auto;
+        display: block;
+        height: auto;
+    }
+
+    .navn {
+        width: 20%;
+        margin-left: 2%;
+        margin-top: -7rem;
+    }
+    .sloejfe {
+        width: 30%;
+        margin-right: 2%;
+        margin-top: -15rem;
+    }   
+
+    .minhistorie {
+        padding: 4rem;
+    }
+    .workshops {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 4rem;
+    }
+
+    .workshops h2 {
+        grid-column: 1;
+        text-align: left;
+    }
+
+    .workshops p {
+        grid-column: 1;
+        margin-inline: 0;
+    }
+
+    
+
+}
 </style>
