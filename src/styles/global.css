@@ -105,8 +105,8 @@ select,
   --h2-desktop-font-size: 40px;
   --h3-desktop-font-size: 30px;
   --h4-desktop-font-size: 20px;
-  --p-desktop-header-font-size: 18px;
-  --p-desktop-font-size: 13px;
+  --p-desktop-header-font-size: 20px;
+  --p-desktop-font-size: 16px;
 
   --lineheight: 120%;
 }
@@ -155,7 +155,7 @@ p {
   font-weight: normal;
   font-style: normal;
   line-height: var(--lineheight);
-  width: 55ch;
+  max-width: 55ch;
 }
 
 .p-header {
@@ -262,7 +262,7 @@ p {
     line-height: var(--lineheight);
   }
 
-  .p-font {
+  p {
     font-family: "DM Sans", sans-serif;
     font-size: var(--p-desktop-font-size);
     font-weight: normal;
