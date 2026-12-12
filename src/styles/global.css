@@ -149,12 +149,13 @@ h4 {
   line-height: var(--lineheight);
 }
 
-.p-font {
+p {
   font-family: "DM Sans", sans-serif;
   font-size: var(--p-font-size);
   font-weight: normal;
   font-style: normal;
   line-height: var(--lineheight);
+  width: 55ch;
 }
 
 .p-header {
@@ -203,6 +204,26 @@ h4 {
   color: var(--varmelfenbenshvid50);
   background-color: var(--stovetbla800);
   text-decoration: none;
+}
+.læsmere-knap:hover {
+  background-color: var(--morkhindbaerrod900);
+  color: var(--varmelfenbenshvid50);
+}
+
+.instagram-knap:hover {
+  background-color: var(--morkhindbaerrod900);
+  color: var(--varmelfenbenshvid50);
+}
+
+.købprodukt-knap:hover {
+  background-color: var(--stovetbla800);
+  color: var(--varmelfenbenshvid50);
+}
+
+.se-produkt-knap:hover {
+  background-color: var(--varmelfenbenshvid50);
+  color: var(--stovetbla800);
+  border: 2px solid var(--stovetbla800);
 }
 
 /********* DESKTOP **********/
