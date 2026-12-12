@@ -1,4 +1,58 @@
 ---
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
+import { Image } from "astro:assets";
+import potræt from "../assets/omsophkeramik/potraet.webp";
+import navn from "../assets/svg-filer/Sophiapalm.svg";
+import sloejfe from "../assets/svg-filer/sloejfe.svg";
+
 ---
+<Pagelayout title="Om Soph.keramik">
+
+<section>
+<h1>Soph.keramik</h1>
+<Image src={potræt} alt="Soph.keramik" />
+<div class="svgfiler">
+<Image src={navn} alt="Soph.keramik" class="navn"/>
+<Image src={sloejfe} alt="Soph.keramik" class="sloejfe"/>
+</div>
+</section>
+</Pagelayout>
+<style>
+
+h1{
+    text-align: center;
+    margin-block: 2rem;
+    
+}
+img{
+    width: 70%;
+margin-inline: auto;  
+  display: block;
+    height: auto;  
+
+
+}   
+
+.svgfiler{
+    display: flex;
+  justify-content:space-between ;
+    gap: 6rem;
+    margin-top: 0;
+    align-items: start;
+}
+
+.navn{
+    transform: rotate(20px);
+    width: 30%;
+    margin-left: 2%;
+
+
+}
+.sloejfe{
+    width: 50%;
+    margin-right: 2%;
+
+}
+
+</style>

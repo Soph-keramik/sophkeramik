@@ -1,11 +1,9 @@
 ---
 import "..//styles/global.css";
-import Pagelayout from "../layout/pagelayout.astro";    
 import { Image } from "astro:assets";
-
 import instaicon from "../assets/svg-filer/instaicon.svg";
 import facebookicon from "../assets/svg-filer/facebook.icon.svg";
-import sløjfefooter from "../assets/svg-filer/sløjfefooter.svg";
+import sloejfefooter from "../assets/svg-filer/sloejfefooter.svg";
 
 ---
 <footer>
@@ -58,7 +56,7 @@ Fra 50kr</p>
     </form>
 
 </section>
-    <Image src={sløjfefooter} alt="lang sløjfe i bunden af siden" class="sløjfefooter"/>
+    <Image src={sloejfefooter} alt="lang sløjfe i bunden af siden" class="sloejfefooter"/>
 
 </footer>
 
@@ -81,6 +79,9 @@ ul {
      text-decoration: none;
      color: var(--sort100);
   }
+  a:hover {
+  text-decoration: underline;
+}
   footer h2 {
     margin-top: 1rem;
     color: var(--stovetbla800);
@@ -122,7 +123,7 @@ ul {
     border: 1px solid var(--sort100);
     border-radius: 4px; }
 
-.sløjfefooter{
+.sloejfefooter{
     width: 100%;
     height: auto;
     margin-top: 2rem;
@@ -157,9 +158,9 @@ ul {
   width: 100%;
 }
 
-.sløjfefooter {
-width: 80%;
-  grid-column: 1 / span 3;
+.sloejfefooter {
+width: 100%;
+  grid-column: 3;
   margin-top: 4rem;
 margin-inline:auto;  
   } 

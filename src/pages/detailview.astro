@@ -1,17 +1,36 @@
 ---
+/*import css og layout*/
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
 
 
-// // /*ikke de rigtge fetch da jeg mangler databasen, men det er formlen*/
-// options sender vores API-nøgle med, når vi fetcher. Uden den vil Supabase ikke give os dataen.
-// const options = {
-//   headers: {
-//     apikey: key
-//   }
-// };
-// const udstyrResponse = await fetch(apiurl + udstyrId, options);
-// const udstyrData = await udstyrResponse.json();
+/*superbase*/
+const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
+
+const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
+
+const options = {
+  headers: {
+    apikey: key
+  }
+};
+
+const produktTableName = "Produkter";
+const produktResponse = await fetch(apiurl + produktTableName, options);
+const produktData = await produktResponse.json();
+
+
+const data = produktData[0];
+
+
+console.log("produktData", produktData);
+console.log("data", data);
+
+console.log("Status:", produktResponse.status);
+console.log("Svar:", produktData);
+
+
+
 ---
 
 
@@ -22,55 +41,213 @@ import Pagelayout from "../layout/pagelayout.astro";
     <title>Detailview</title>
   </head>
   <main>
-   <p> Tilbage til alle produkter</p>
-   <section>
-   <!-- <img src={data.billede} alt={data.navn} /> -->
-    <img src=billede alt="produkt billede" />
-
-<!-- <h2>{data.navn}</h2> -->
-
-<h2>navn</h2>
-
-<!-- <p>Pris: {data.pris} DKK</p> -->
-<p>Pris:10 DKK</p>
-
-<!-- <p>{data.beskrivelse}</p> -->
-
-<p>beskrivelse</p>
-
-<!-- <p>{data.materiale}</p> -->
-
-<p>materiale</p>
-   <button class="købprodukt-knap">Køb produkt</button></section>
-
-   <span></span>
-
+<a class="tilbage-pil" href="listview.astro">
+  ← Tilbage til overblik
+</a>   
 <section>
-  <h2>Andre værker:</h2>
+<div class="grid_1-1">
+
+   <div class="produktbilleder venstre">
+    <img class="aflangtbillede" src={data.side_img} alt={data.name} />
+
+<img class="storbillede" src={data.img} alt={data.name} />
+
+</div>
+<div class="højre">
+<div class="produkinfo">
+<h2>Navn: {data.name}</h2>
+
+
+
+<p>Pris: {data.price} DKK</p>
+
+<p>{data.description}</p>
+
+</div>
+
+<div class="materialebeskrivelse">
+  <p> <b>Detaljer:</b>
+  </p>
+  <p> FARVE: {data.color}</p>
+<p> PLEJE: {data.plejehenvisning}</p>
+<p> INFO: {data.info}</p>
+<p> MATERIALE: {data.materiale}</p>
+
+</div>
+  <button class="købprodukt-knap">Køb produkt</button>
+</div>
+</div>
+ </section>
+
+<span class="banner"></span>
+<section class="nederstesektion">
+  <h2 class="andrevaerker">Andre værker:</h2>
+<div class="vaerker-scroll">
 
   <div>
-    <!-- <img src={billede} alt="produkt billede" /> -->
-         <img src=billede alt="produkt billede" />
+    <img src={data.img} alt="produkt billede" />
     <button class="se-produkt-knap">Se produkt</button>
   </div>
 
   <div>
-    <!-- <img src={billede} alt="produkt billede" /> -->
-         <img src=billede alt="produkt billede" />
+    <img src={data.img} alt="produkt billede" />
     <button class="se-produkt-knap">Se produkt</button>
   </div>
 
   <div>
-    <!-- <img src={billede} alt="produkt billede" /> -->
-         <img src=billede alt="produkt billede" />
+    <img src={data.img} alt="produkt billede" />
     <button class="se-produkt-knap">Se produkt</button>
   </div>
 
-  <!-- <div class="detailview-produktliste">
-    {ProduktData.map((data) => {
-      return <ProductList data={data} />
-    })}
-  </div> -->
+</div>
 </section>
   </main>
 </Pagelayout>
+
+<style>
+  p{
+width: 55ch;  }
+.tilbage-pil {
+  display: inline-block;
+  margin: 1.5rem 2rem;
+  color: black;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.tilbage-pil:hover {
+  text-decoration: underline;
+}
+  .produktbilleder{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    margin-bottom: 1rem;
+justify-content: center;  }
+  .storbillede {
+   width: 70%;
+    height: auto;
+  }
+  .aflangtbillede {
+    width:15%;
+    height: auto;
+  }
+
+  .produkinfo{
+    margin-bottom: 2rem;
+    padding-inline: 2rem;
+  
+  }
+  .produkinfo h2{
+    margin-bottom: 1.5rem;
+  }
+  .produkinfo p{
+    margin-bottom: 1rem;
+
+  }
+
+  .materialebeskrivelse{
+background-color: var(--utbrandtsierra100);
+    margin-inline: 2rem;
+    padding: 2rem;
+}
+.materialebeskrivelse p{
+  margin-bottom: 1rem;
+}
+button.købprodukt-knap{
+  margin-top: 1.5rem;
+  margin-left: 2rem;
+}
+.banner {
+  display: block;
+  width: 100%;
+  height: 30px;
+background-color: var(--utbrandtsierra200);
+margin-top: 2rem;
+}
+.andrevaerker{
+  margin-left: 2rem;
+  margin-block: 2rem;
+}
+
+.vaerker-scroll {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  overflow-x: auto;
+  gap: 1rem;
+}
+
+.vaerker-scroll img {
+  
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.se-produkt-knap {
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  width: 60%;
+  justify-self: center;
+}
+@media (min-width: 800px) {
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .venstre {
+    grid-column: 1;
+  }
+
+  .højre {
+    grid-column: 2;
+  }
+
+  .produktbilleder {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .storbillede {
+    width: 63.2%;
+  }
+
+  .aflangtbillede {
+    width: 15%;
+  }
+
+  .materialebeskrivelse {
+    margin-inline: 0;
+    padding: 4rem;
+  }
+
+  .produkinfo {
+    padding-inline: 0;
+  }
+.andrevaerker{
+  margin-left: 2rem;
+  margin-block: 2rem;
+
+}
+
+.vaerker-scroll {
+  display: grid;
+  grid-template-columns: repeat(3, 350px);
+  justify-content: center;
+  gap: 1rem;
+}
+
+.vaerker-scroll img {
+  width: 100%;
+  height: 300px;
+}
+
+.nederstesektion {
+padding-block: 4rem;
+}
+
+</style>
