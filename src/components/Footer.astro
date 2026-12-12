@@ -2,7 +2,9 @@
 import "..//styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";    
 import { Image } from "astro:assets";
-import iconer from "../assets/svg-filer/iconer-footer.svg";
+
+import instaicon from "../assets/svg-filer/instaicon.svg";
+import facebookicon from "../assets/svg-filer/facebook.icon.svg";
 import sløjfefooter from "../assets/svg-filer/sløjfefooter.svg";
 
 ---
@@ -27,10 +29,21 @@ Fra 50kr</p>
 
 <section class="section2">
     <h2>Om Soph.keramik</h2>
-    <a href="src/pages/om_sophkeramik.astro">Mød mig</a>
-    <a href="src/pages/listview.astro">Mine produkter</a>
-     <a href="src/pages/workshops.astro">Workshops</a>
-    <Image src={iconer} alt="instagram og facebook ikoner"/>
+    <ul>
+        <li><a href="src/pages/om_sophkeramik.astro">Mød mig</a></li>
+        <li><a href="src/pages/listview.astro">Mine produkter</a></li>
+        <li><a href="src/pages/workshops.astro">Workshops</a></li>
+    </ul> 
+<div class="socialemedier-ikoner">
+  <a href="https://www.instagram.com/soph.keramik/">
+    <Image src={instaicon} alt="Instagram" class="iconer" />
+  </a>
+
+  <a href="https://www.facebook.com/profile.php?id=700672287" >
+    <Image src={facebookicon} alt="Facebook" class="iconer" />
+  </a>
+</div>
+
 
 </section>
 
@@ -40,12 +53,12 @@ Fra 50kr</p>
     <p>Tilmeld dig mit nyhedsbrev og få de seneste nyheder om nye drops, samt 10% på første køb.
 </p>
     <form>
-        <input type="email" placeholder="Indtast din e-mail" required>
+        <input type="email" placeholder="Indtast din e-mail" required> 
         <button type="submit">Tilmeld</button>
     </form>
-    <Image src={sløjfefooter} alt="lang sløjfe i bunden af siden"/>
 
 </section>
+    <Image src={sløjfefooter} alt="lang sløjfe i bunden af siden" class="sløjfefooter"/>
 
 </footer>
 
@@ -57,17 +70,97 @@ Fra 50kr</p>
     margin-top: 2rem;
     padding-top: 8px;
     background-color: var(--stovetbla200);
+    padding: 2rem;
+  }
+ul {
+    list-style: none;
+    padding: 0;
   }
 
+  a {
+     text-decoration: none;
+     color: var(--sort100);
+  }
+  footer h2 {
+    margin-top: 1rem;
+  }
 .section1 {
-   
-    gap: 1rem;
- 
-    
+    gap: 2rem;
+}
+.iconer{
+    width: 100%;
+    height: auto;
+    margin-top: 1rem;
+    margin-bottom: 4rem;
+}
+.socialemedier-ikoner {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
 }
 
 .nyhedsbrev{
-    background-color: var( --varmelfenbenshvid100);
+    background-color: var( --varmelfenbenshvid50);
+    padding: 2rem;
+    border-radius: 8px;
+}
+.nyhedsbrev h2{
+    margin-bottom: 1rem;
+}
+.nyhedsbrev p{
+    margin-bottom: 1rem;
+}
+.nyhedsbrev form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.nyhedsbrev input[type="email"] {
+    padding: 1rem;
+    border: 1px solid var(--sort100);
+    border-radius: 4px; }
+
+.sløjfefooter{
+    width: 100%;
+    height: auto;
+    margin-top: 2rem;
+}
+  /** DESKTOP  **/
+  @media (min-width: 768px) {
+    footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+      padding: 4rem;
+    }
+   
+    .section1 {
+        display: grid;
+        grid-column: 1;
+      }
+     .section2 {
+  display: grid;
+  grid-column: 2;
+}
+.section2 ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+      
+.nyhedsbrev {
+  display: grid;
+  grid-column: 3;
+  grid-row: 1;
+  margin-top: 0;
+  width: 100%;
 }
 
+.sløjfefooter {
+width: 80%;
+  grid-column: 1 / span 3;
+  margin-top: 4rem;
+margin-inline:auto;  
+  } 
+
+}
 </style>
