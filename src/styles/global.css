@@ -210,7 +210,7 @@ h4 {
   /* Desktop font */
 
   h1 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Caveat", cursive;
     font-size: var(--h1-desktop-font-size);
     font-weight: bold;
     font-style: normal;
@@ -218,7 +218,7 @@ h4 {
   }
 
   h2 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Caveat", cursive;
     font-size: var(--h2-desktop-font-size);
     font-weight: bold;
     font-style: normal;
@@ -226,7 +226,7 @@ h4 {
   }
 
   h3 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Caveat", cursive;
     font-size: var(--h3-desktop-font-size);
     font-weight: bold;
     font-style: normal;
@@ -234,7 +234,7 @@ h4 {
   }
 
   h4 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Caveat", cursive;
     font-size: var(--h4-desktop-font-size);
     font-weight: normal;
     font-style: normal;
