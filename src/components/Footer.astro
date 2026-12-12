@@ -1,0 +1,66 @@
+---
+import "..//styles/global.css";
+import Pagelayout from "../layout/pagelayout.astro";    
+import { Image } from "astro:assets";
+import iconer from "../assets/svg-filer/iconer-footer.svg";
+import sløjfefooter from "../assets/svg-filer/sløjfefooter.svg";
+
+---
+<footer>
+    <section>
+<div>
+    <h2>Find Soph.keramik:</h2>
+    <p>Harevænget 45 · 2791 Dragør</p>
+      <p>Tlf:  20636824</p>
+      <p>CVR: 00000000</p>
+</div>
+<div>
+    <h2>Levering</h2>
+    <p>Få din keramik leveret direkte til døren.
+Fra 50kr</p>
+</div>
+<div>
+    <h2>Afhentning:</h2>
+    <p>Afhent din bestilling efter nærmere aftale i værkstedet.</p>
+</div>
+</section>
+
+<section>
+    <h2>Om Soph.keramik</h2>
+    <a href="src/pages/om_sophkeramik.astro">Mød mig</a>
+    <a href="src/pages/listview.astro">Mine produkter</a>
+     <a href="src/pages/workshops.astro">Workshops</a>
+    <Image src={iconer} alt="instagram og facebook ikoner"/>
+
+</section>
+
+
+<section class="nyhedsbrev">
+    <h2>Bliv en del af mit univers</h2>
+    <p>Tilmeld dig mit nyhedsbrev og få de seneste nyheder om nye drops, samt 10% på første køb.
+</p>
+    <form>
+        <input type="email" placeholder="Indtast din e-mail" required>
+        <button type="submit">Tilmeld</button>
+    </form>
+    <Image src={sløjfefooter} alt="lang sløjfe i bunden af siden"/>
+
+</section>
+
+</footer>
+
+
+<style>
+  /* ===== MOBIL ===== */
+
+  /* Hele footeren har den vinrøde baggrund */
+  footer {
+    margin-top: 2rem;
+    padding-top: 8px;
+    background-color: var(--stovetbla200);
+  }
+.nyhedsbrev{
+    background-color: var( --varmelfenbenshvid100);
+}
+
+</style>

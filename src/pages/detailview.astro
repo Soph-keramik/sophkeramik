@@ -1,19 +1,76 @@
 ---
 import "../styles/global.css";
+import Pagelayout from "../layout/pagelayout.astro";
+
+
+// // /*ikke de rigtge fetch da jeg mangler databasen, men det er formlen*/
+// options sender vores API-nøgle med, når vi fetcher. Uden den vil Supabase ikke give os dataen.
+// const options = {
+//   headers: {
+//     apikey: key
+//   }
+// };
+// const udstyrResponse = await fetch(apiurl + udstyrId, options);
+// const udstyrData = await udstyrResponse.json();
 ---
 
-<html lang="en">
-  <head>
+
+ <Pagelayout title="Detailview">
+    <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Om Soph Keramik</title>
+    <title>Detailview</title>
   </head>
-  <body>
-    <h1>Soph.Keramik</h1>
-      <h2>Soph.Keramik</h2>
-        <h3>Soph.Keramik</h3>
-          <h4>Soph.Keramik</h4>
-                <p>Soph.Keramik</p>
-               
-  </body>
-</html>
+  <main>
+   <p> Tilbage til alle produkter</p>
+   <section>
+   <!-- <img src={data.billede} alt={data.navn} /> -->
+    <img src=billede alt="produkt billede" />
+
+<!-- <h2>{data.navn}</h2> -->
+
+<h2>navn</h2>
+
+<!-- <p>Pris: {data.pris} DKK</p> -->
+<p>Pris:10 DKK</p>
+
+<!-- <p>{data.beskrivelse}</p> -->
+
+<p>beskrivelse</p>
+
+<!-- <p>{data.materiale}</p> -->
+
+<p>materiale</p>
+   <button class="købprodukt-knap">Køb produkt</button></section>
+
+   <span></span>
+
+<section>
+  <h2>Andre værker:</h2>
+
+  <div>
+    <!-- <img src={billede} alt="produkt billede" /> -->
+         <img src=billede alt="produkt billede" />
+    <button class="se-produkt-knap">Se produkt</button>
+  </div>
+
+  <div>
+    <!-- <img src={billede} alt="produkt billede" /> -->
+         <img src=billede alt="produkt billede" />
+    <button class="se-produkt-knap">Se produkt</button>
+  </div>
+
+  <div>
+    <!-- <img src={billede} alt="produkt billede" /> -->
+         <img src=billede alt="produkt billede" />
+    <button class="se-produkt-knap">Se produkt</button>
+  </div>
+
+  <!-- <div class="detailview-produktliste">
+    {ProduktData.map((data) => {
+      return <ProductList data={data} />
+    })}
+  </div> -->
+</section>
+  </main>
+</Pagelayout>

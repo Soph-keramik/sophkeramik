@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import Pagelayout from "../layout/pagelayout.astro";
+---
+
+<Pagelayout title="Workshops">
+  <main class="coming-soon">
+    <div class="content">
+      <p class="overline">WORKSHOPS</p>
+
+      <h1>Side under udvikling, tilgængelig snart</h1>
+
+      <p class="description">
+        Vi arbejder på de sidste detaljer.
+      </p>
+
+      <p class="small-text">
+        Noget særligt er på vej. Vi glæder os til at byde dig velkommen.
+      </p>
+
+      <a href="/" class="læsmere-knap">Tilbage til forsiden</a>
+    </div>
+  </main>
+</Pagelayout>
+
+<style>
+  .coming-soon {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background-color: var(--varmelfenbenshvid50);
+    color: var(--utbrandtsierra800);
+  }
+
+  .content {
+    max-width: 550px;
+  }
+
+  .overline {
+    font-size: var(--p-font-size);
+    letter-spacing: 0.2rem;
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .description {
+    font-size: var(--p-header-font-size);
+    line-height: 1.8;
+  }
+
+  .small-text {
+    font-size: var(--p-font-size);
+    margin-top: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .læsmere-knap {
+    margin: 2rem auto 0;
+  }
+</style>
