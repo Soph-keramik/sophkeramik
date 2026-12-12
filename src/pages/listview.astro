@@ -1,3 +1,64 @@
 ---
+import Pagelayout from "../layout/pagelayout.astro";
 import "../styles/global.css";
+import Produktkort from "../components/Produktkort.astro";
+import { Image } from "astro:assets";
+
+const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
+const produkterTableName = "Produkter";
+const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const produkterResponse = await fetch(apiurl + produkterTableName, options);
+const produkterData = await produkterResponse.json();
+console.log("produkterData", produkterData);
 ---
+
+<Pagelayout title="Listview">
+  <html lang="da">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>List view</title>
+    </head>
+    <body>
+      <main>
+        <h1></h1>
+        <p class="p-font"></p>
+        <h4></h4>
+        <h4></h4>
+        <h4></h4>
+
+        <section class="produktsection">
+          {produkterData.map((data) => {
+            return <Produktkort img={data.img} alt={data.description} namn={data.name} alt={data.name} pris={data.price} alt={data.price} />;
+          })}
+        </section>
+
+        <section>
+          <h2>Sådan køber du mit keramik</h2>
+          <p class="p-font">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
+          <button></button>
+          <h4></h4>
+          <p class="p-font"></p>
+          <h4></h4>
+          <p class="p-font"></p>
+          <h4></h4>
+          <p class="p-font"></p>
+        </section>
+      </main>
+    </body>
+  </html>
+</Pagelayout>
+
+<style>
+  .produktsection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+</style>
