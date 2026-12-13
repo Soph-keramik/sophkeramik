@@ -1,44 +1,58 @@
+
 ---
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
 import { Image } from "astro:assets";
+
 import potræt from "../assets/omsophkeramik/potraet.webp";
 import navn from "../assets/svg-filer/Sophiapalm.svg";
 import sloejfe from "../assets/svg-filer/sloejfe.svg";
 import workshop from "../assets/omsophkeramik/workshop.webp";
-
+import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
 ---
+
 <Pagelayout title="Om Soph.keramik">
 
 <section>
-<h1>Soph.keramik</h1>
-<Image src={potræt} alt="Soph.keramik" class="portraet" /><div class="svgfiler">
-<Image src={navn} alt="Soph.keramik" class="navn"/>
-<Image src={sloejfe} alt="Soph.keramik" class="sloejfe"/>
-</div>
+    <h1>Soph.keramik</h1>
+
+    <Image src={potræt} alt="Soph.keramik" class="portraet" />
+
+    <div class="svgfiler">
+        <Image src={navn} alt="Sophia Palm" class="navn-svg" />
+        <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
+    </div>
 </section>
+
 <section class="minhistorie">
     <h2>Min historie</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
-<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
 </section>
 
 <section class="workshops">
+    <div>
     <h2>Workshops</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
-
-    <Image src={workshop} alt="Soph.keramik" class="navn"/>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Atque iusto magni repellat ex, eaque accusantium corporis a asperiores. Magni iure provident velit nobis eveniet sunt quo deleniti tempore quas in.Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nulla illo nisi libero eveniet molestiae quas odit porro, architecto nesciunt voluptatem enim nam totam in dolorem, maxime cupiditate sunt molestias. Omnis!LoremLorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+</div>
+    <Image src={workshop} alt="Soph.keramik workshop" class="workshop-billede" />
 </section>
 
 <section>
-
+    <Image src={fotobanner} alt="Fotobanner af Sophkeramiks værker" class="fotobanner" />
 </section>
+
 </Pagelayout>
+
 <style>
+
+/* Overskrift */
 h1 {
     text-align: center;
     margin-block: 2rem;
+    font-size: 5rem;
 }
 
 /* Portræt */
@@ -51,25 +65,21 @@ h1 {
 
 /* SVG-filer */
 .svgfiler {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0;
-    align-items: start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
 }
 
-.navn {
-    width: 30%;
+.navn-svg {
+    width: 60%;
     margin-left: 2%;
-    margin-bottom: 0;
+   
 }
 
 .sloejfe {
-    width: 50%;
-    margin-right: 2%;
-    margin-bottom: 0;
+    width: 90%;
+    margin-left: 10%;
+   
 }
-
 /* Min historie */
 .minhistorie {
     background-color: var(--utbrandtsierra200);
@@ -93,64 +103,92 @@ h1 {
 }
 
 .workshops h2 {
-    margin-bottom: 2rem;
+    margin-block: 1rem;
     text-align: center;
 }
 
 .workshops img {
     width: 70%;
     margin-inline: auto;
-    margin-block: 2rem;
-    display: block;
     height: auto;
+    margin-block: 2rem;
 }
 
 .workshops p {
     margin-inline: auto;
+
 }
+
+/* Fotobanner */
+.fotobanner {
+    margin: 0;
+    width: 100%;
+    display: block;
+    border-block: 2px solid var( --espresso950);
+}
+
+/* DESKTOP */
 @media (min-width: 800px) {
 
-    h1{
+    h1 {
         font-size: 8rem;
     }
+
+    /* Portræt */
     .portraet {
-        width: 40%;
+        width: 30%;
         margin-inline: auto;
         display: block;
         height: auto;
     }
 
-    .navn {
-        width: 20%;
-        margin-left: 2%;
-        margin-top: -7rem;
+    /* SVG-filer */
+    .svgfiler {
+        grid-template-columns: 1fr 1fr;
     }
-    .sloejfe {
-        width: 30%;
-        margin-right: 2%;
-        margin-top: -15rem;
-    }   
 
+    .navn-svg {
+        width: 40%;
+        margin-left: 20%;
+      
+    }
+
+    .sloejfe {
+        width: 60%;
+             margin-right: 20%;
+             margin-top: -10rem;
+
+    }
+
+    /* Min historie */
     .minhistorie {
         padding: 4rem;
     }
-    .workshops {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        padding: 4rem;
-    }
-
-    .workshops h2 {
-        grid-column: 1;
-        text-align: left;
-    }
-
-    .workshops p {
-        grid-column: 1;
-        margin-inline: 0;
-    }
-
-    
-
+/* Workshops */
+.workshops {
+    background-color: var(--varmelfenbenshvid50);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+    margin-block: 5rem 7rem;
 }
+
+.workshops h2 {
+    margin: 0;
+    text-align: left;
+}
+
+.workshops p {
+    margin: 0;
+}
+
+.workshops img {
+    width: 50%;
+    height: auto;
+    margin: 0;
+    justify-self: center;
+}
+}
+
 </style>
