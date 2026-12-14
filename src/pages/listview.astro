@@ -16,71 +16,84 @@ const options = {
 // tabell produkter
 const produkterResponse = await fetch(apiurl + produkterTableName, options);
 const produkterData = await produkterResponse.json();
-console.log("produkterData", produkterData);
 
 // tabell kategorier
 const kategorierResponse = await fetch(apiurl + kategorierTableName, options);
 const kategorierData = await kategorierResponse.json();
-
-console.log("kategorierData", kategorierData);
 ---
 
 <Pagelayout title="Listview">
-  <html lang="da">
-    <body>
-      <main>
-        <a class="tilbage-pil" href="/listview">
-          ← Tilbage til overblik
-        </a>
-        <h1 id="kategorititel">Alle produkter</h1>
-        <p id="kategoribeskrivelse">Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.</p>
+  <main>
+    <section class="filterknappar">
+      <button data-filter="alle">Alle</button>
+      {kategorierData.map((data) => {
+        return <button data-filter={data.id}>{data.category_name}</button>;
+      })}
+    </section>
 
-        <section class="filterknappar">
-          <button data-filter="" data-all-products="true" data-category-name="Alle produkter" data-category-description="Se alle mine keramiske produkter.">
-            Alle produkter
-          </button>
+    <section class="produktsection">
+      {produkterData.map((data) => {
+        return (
 
-          {kategorierData.map((data) => {
-            return (
-              <button data-filter={data.id} data-category-name={data.category_name} data-category-description={data.category_description}>
-                {" "}
-                {data.category_name}
-              </button>
-            );
-          })}
-        </section>
+        // <Produktkort img={data.img} namn={data.name} pris={data.price} vores fejl! vi manglede id />
+          <Produktkort
+            id={data.id}
+            img={data.img}
+            img_hover={data.img_hover}
+            namn={data.name}
+            pris={data.price}
+            categoryid={data.category_id}
+          />
+        );
+      })}
+    </section>
 
-        <section class="produktsection">
-          {produkterData.map((data) => {
-            return <Produktkort img={data.img} alt={data.description} namn={data.name} alt={data.name} pris={data.price} alt={data.price} categoryid={data.category_id} id={data.id} />;
-          })}
-        </section>
-
-        <section class="infosection">
-          <img src="/src/assets/svg-filer/Sløjfe.svg" alt="slojferosa" />
-          <div class="infovenster">
-            <h2>Sådan køber du mit keramik</h2>
-            <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
-          </div>
-          <div class="infohoger">
-            <div class="inforuta">
-              <h4>Bestilling eller spørgsmål:</h4>
-              <p class="p-font">Send en besked eller ring på tlf. 20636824. Beskriv gerne, hvad du ønsker at bestille – både form, farvenuance mm.</p>
-            </div>
-            <div class="inforuta">
-              <h4>Køb af færdigt keramik:</h4>
-              <p class="p-font">Keramik til salg lægges løbende op hjemmesiden. Færdigt keramik kan også ses i værkstedet, som er åbent efter aftale.</p>
-            </div>
-            <div class="inforuta">
-              <h4>Fragt og afhentning:</h4>
-              <p class="p-font">Fragt fra 50 kr. – sendes til pakkeshop. Afhentning i værkstedet i Dragør efter aftale.</p>
-            </div>
-          </div>
-        </section>
-      </main>
-    </body>
-  </html>
+    <section class="infosection">
+      <img src="/src/assets/svg-filer/Sløjfe.svg" alt="slojferosa" />
+      <div class="infovenster">
+        <h2>Sådan køber du mit keramik</h2>
+        <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
+      </div>
+      <div class="infohoger">
+        <div class="inforuta">
+          <h4>Bestilling eller spørgsmål:</h4>
+          <p class="p-font">Send en besked eller ring på tlf. 20636824. Beskriv gerne, hvad du ønsker at bestille – både form, farvenuance mm.</p>
+        </div>
+        <div class="inforuta">
+          <h4>Køb af færdigt keramik:</h4>
+          <p class="p-font">Keramik til salg lægges løbende op hjemmesiden. Færdigt keramik kan også ses i værkstedet, som er åbent efter aftale.</p>
+        </div>
+        <div class="inforuta">
+          <h4>Fragt og afhentning:</h4>
+          <p class="p-font">Fragt fra 50 kr. – sendes til pakkeshop. Afhentning i værkstedet i Dragør efter aftale.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 </Pagelayout>
+
+<script>
+  // @ts-nocheck
+  /* find alle knapper og alle produktkort */
+  const knapper = document.querySelectorAll(".filterknappar button");
+  const kort = document.querySelectorAll(".produktkort");
+
+  knapper.forEach((knap) => {
+    knap.addEventListener("click", () => {
+      /* kategorien på den knap, der blev klikket på */
+      const valgt = knap.dataset.filter;
+
+      /* vis kun de kort, der har samme kategori */
+      kort.forEach((produkt) => {
+        if (valgt === "alle" || produkt.dataset.categoryId === valgt) {
+          produkt.style.display = "block";
+        } else {
+          produkt.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
 
 <style>
   /* ===== MOBIL ===== */
@@ -145,6 +158,7 @@ console.log("kategorierData", kategorierData);
   .pinfosection {
     margin-block: 15px;
   }
+
   .inforuta {
     background-color: var(--varmelfenbenshvid50);
     margin-bottom: 25px;
@@ -159,6 +173,7 @@ console.log("kategorierData", kategorierData);
       margin-left: 30px;
       cursor: pointer;
     }
+
     .produktsection {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -193,53 +208,3 @@ console.log("kategorierData", kategorierData);
     }
   }
 </style>
-
-<script>
-  document.querySelector(".produktsection").addEventListener("click");
-
-  // ----------------------------------------------------------------------------------------
-  ("use strict");
-
-  // Hämta alla filterknappar
-  document.querySelectorAll<HTMLButtonElement>(".filterknappar button").forEach((button) => {
-    button.addEventListener("click", buttonklick);
-  });
-
-  // Funktionen körs när man klickar på en knapp
-  function buttonklick(evt: MouseEvent) {
-    const button = evt.currentTarget as HTMLButtonElement;
-
-    // Ta bort active från alla knappar
-    document.querySelectorAll<HTMLButtonElement>(".filterknappar button").forEach((button) => {
-      button.classList.remove("active");
-    });
-
-    // Lägg till active på den klickade knappen
-    button.classList.add("active");
-
-    // Hämta information från den klickade knappen
-    const categoryId = button.dataset.filter;
-    const categoryName = button.dataset.categoryName;
-
-    const categoryDescription = button.dataset.categoryDescription;
-    const showAll = button.dataset.allProducts === "true";
-
-    // Ändra rubrik och beskrivning
-    const h1 = document.querySelector("#kategorititel");
-    const p = document.querySelector("#kategoribeskrivelse");
-
-    if (h1) h1.textContent = categoryName || "";
-    if (p) p.textContent = categoryDescription || "";
-
-    // Filtrera produkterna
-    document.querySelectorAll<HTMLElement>(".produktkort").forEach((card) => {
-      const productCategoryId = card.dataset.categoryId;
-
-      if (showAll) {
-        card.hidden = false;
-      } else {
-        card.hidden = productCategoryId !== categoryId;
-      }
-    });
-  }
-</script>

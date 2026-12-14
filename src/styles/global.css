@@ -114,11 +114,6 @@ select,
 body {
   background-color: var(--varmelfenbenshvid50);
 }
-/* gradient */
-.gradientbla {
-  background-image: linear-gradient(180deg, var(--stovetbla400), var(--varmelfenbenshvid50));
-}
-
 /* Mobil fonte */
 h1 {
   font-family: "Caveat", cursive;
@@ -196,6 +191,7 @@ p {
   color: var(--varmelfenbenshvid50);
   background-color: var(--stovetbla800);
   text-decoration: none;
+  white-space: nowrap;
 }
 /* CTA - hover */
 .læsmere-knap:hover {
