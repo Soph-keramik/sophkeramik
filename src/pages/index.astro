@@ -1,7 +1,6 @@
 ---
 // Import af sider
 import "../styles/global.css";
-import "../pages/bestseller.astro";
 import "../pages/detailview.astro";
 import "../pages/listview.astro";
 import "../pages/om_sophkeramik.astro";
@@ -101,7 +100,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     </div>
   </section>
   <video class="video-bottom" src={bottomvideo} autoplay muted loop playsinline></video>
-
 </Pagelayout>
 <!-- Styling -->
 <style>
@@ -171,8 +169,8 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   }
   /**** MOBILE ******/
   .hero {
-  margin-top: -3rem;
-}
+    margin-top: -3rem;
+  }
   .forside-intro-sektion {
     text-align: center;
     margin-block: 6rem;
@@ -291,10 +289,9 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
 
   /**** DESKTOP ******/
   @media (min-width: 768px) {
-
     .hero {
-  margin-top: -8rem;
-}
+      margin-top: -8rem;
+    }
     [popover] {
       max-height: 150vh;
       max-width: 100vw;
@@ -389,11 +386,11 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       grid-row: 3 / 4;
     }
     .video-bottom {
-  display: block;
-  width: 100vw;
-  max-width: none;
-  margin-inline: calc(50% - 50vw);
-}
+      display: block;
+      width: 100vw;
+      max-width: none;
+      margin-inline: calc(50% - 50vw);
+    }
   }
 </style>
 
