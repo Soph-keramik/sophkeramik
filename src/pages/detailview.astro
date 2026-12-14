@@ -3,8 +3,10 @@
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
 import Card from "../components/Produktkort.astro";
-import sloejfe from "../assets/svg-filer/sloejfe.svg";
 import { Image } from "astro:assets";
+import sloejfe from "../assets/svg-filer/sloejfe.svg";
+
+
 /* supabase */
 const selectedID = Astro.url.searchParams.get("id");
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
@@ -339,7 +341,7 @@ button.købprodukt-knap {
   }
 
   .aflangtbillede {
-    width: 31.7%;
+    width: 98.7%;
     height: auto;
   }
 
