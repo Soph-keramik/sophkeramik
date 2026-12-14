@@ -205,11 +205,6 @@ p {
   color: var(--varmelfenbenshvid50);
 }
 
-.instagram-knap:hover {
-  background-color: var(--morkhindbaerrod900);
-  color: var(--varmelfenbenshvid50);
-}
-
 .købprodukt-knap:hover {
   background-color: var(--stovetbla800);
   color: var(--varmelfenbenshvid50);
