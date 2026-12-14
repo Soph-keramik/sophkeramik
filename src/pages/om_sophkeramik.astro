@@ -1,4 +1,3 @@
-
 ---
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
@@ -13,6 +12,7 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
 
 <Pagelayout title="Om Soph.keramik">
 
+    <section class="sophintro">
 <section>
     <h1>Soph.keramik</h1>
 
@@ -25,19 +25,21 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
 </section>
 
 <section class="minhistorie">
+    
     <h2>Min historie</h2>
 
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
 
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
-</section>
+</section></section>
 
 <section id="workshops">
     <div>
     <h2>Workshops</h2>
     <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Atque iusto magni repellat ex, eaque accusantium corporis a asperiores. Magni iure provident velit nobis eveniet sunt quo deleniti tempore quas in.Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nulla illo nisi libero eveniet molestiae quas odit porro, architecto nesciunt voluptatem enim nam totam in dolorem, maxime cupiditate sunt molestias. Omnis!LoremLorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
 </div>
-    <Image src={workshop} alt="Soph.keramik workshop" class="workshop-billede" />
+<div>
+    <Image src={workshop} alt="Soph.keramik workshop" class="workshop-billede" /></div>
 </section>
 
 <section>
@@ -54,6 +56,7 @@ h1 {
     margin-block: 2rem;
     font-size: 5rem;
 }
+
 
 /* Portræt */
 .portraet {
@@ -124,19 +127,21 @@ h1 {
     margin: 0;
     width: 100%;
     display: block;
-    border-block: 2px solid var( --espresso950);
+    border-block: 2px solid var(--espresso950);
 }
 
 /* DESKTOP */
 @media (min-width: 768px) {
 
-    h1 {
-        font-size: 8rem;
-    }
 
+
+    .sophintro{display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--utbrandtsierra200);margin-top: 9rem;
+}
     /* Portræt */
     .portraet {
-        width: 30%;
+        width: 60%;
         margin-inline: auto;
         display: block;
         height: auto;
@@ -154,36 +159,34 @@ h1 {
     }
 
     .sloejfe {
-        width: 60%;
-             margin-right: 20%;
-             margin-top: -10rem;
+    width: 20%;
+    margin-right: 20%;
 
     }
 
     /* Min historie */
     .minhistorie {
-        padding: 4rem;
+        margin-block: auto;
     }
 /* Workshops */
-.workshops {
-    background-color: var(--varmelfenbenshvid50);
+#workshops {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr 1fr;
     gap: 4rem;
     align-items: center;
     margin-block: 5rem 7rem;
 }
 
-.workshops h2 {
+#workshops h2 {
     margin: 0;
     text-align: left;
 }
 
-.workshops p {
+#workshops p {
     margin: 0;
 }
 
-.workshops img {
+#workshops img {
     width: 50%;
     height: auto;
     margin: 0;

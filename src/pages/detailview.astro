@@ -3,6 +3,9 @@
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
 import Card from "../components/Produktkort.astro";
+import sloejfe from "../assets/svg-filer/sloejfe.svg";
+import { Image } from "astro:assets";
+
 
 /* supabase */
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
@@ -43,7 +46,9 @@ const andreVaerker = produkter.filter((produkter) => {
     <section>
       <div class="grid_1-1">
         <div class="produktbilleder venstre">
-          <img class="aflangtbillede" src={data.side_img} alt={data.name} />
+<div class="aflangt-ramme">
+  <img class="aflangtbillede" src={data.side_img} alt={data.name} />
+</div>
 
           <div class="produkt-billede">
             <img class="storbillede" src={data.img} alt={data.name} />
@@ -74,9 +79,13 @@ const andreVaerker = produkter.filter((produkter) => {
     <span class="banner"></span>
 
     <section class="nederstesektion">
+      <div class="andrevaerker1-1">
       <h2 class="andrevaerker">Andre værker:</h2>
-
+      
+      <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
+</div>
       <div class="vaerker-scroll">
+    
         {
           andreVaerker.map((produkter) => {
             return (
@@ -127,9 +136,20 @@ p {
   margin-bottom: 1rem;
 }
 
+.aflangt-ramme {
+  width: 32%;
+  overflow: hidden;        
+}
+
 .aflangtbillede {
-  width: 31.7%;
+  display: block;
+  width: 100%;
   height: auto;
+  transition: transform 0.9s ease;
+}
+
+.aflangt-ramme:hover .aflangtbillede {
+  transform: scale(1.3);   
 }
 
 .produkt-billede {
@@ -204,9 +224,18 @@ button.købprodukt-knap {
 
 /* ANDRE VÆRKER */
 
-.andrevaerker {
-  margin: 2rem;
+.andrevaerker1-1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
+
+.sloejfe {
+  width: 70%;
+  justify-self: end;
+}
+.andrevaerker {
+margin: 2rem;
+white-space: nowrap;}
 
 .vaerker-scroll {
   display: grid;
@@ -216,14 +245,6 @@ button.købprodukt-knap {
   padding-inline: 1rem;
   margin-bottom: 2rem;
   overflow-x: auto;        
-}
-
-.se-produkt-knap{
-  display: block;
-  margin-top: 0.5rem;
-  margin-bottom: 2rem;
-  width: 60%;
-  justify-self: center;
 }
 
 /* DESKTOP */
@@ -263,9 +284,25 @@ button.købprodukt-knap {
     margin: 2rem;
   }
 
-  .andrevaerker {
-    margin-left: 2rem;
+  .andrevaerker1-1 {
+    display: block;                
+    position: relative;            
   }
+
+  .sloejfe {
+    position: absolute;          
+    right: 0;                     
+    top: 50%;                      
+    transform: translateY(-50%);
+    width: 25%;                    
+    margin-right: 0;
+    pointer-events: none;        
+  }
+
+  .nederstesektion {
+    padding-block: 2rem;         
+  }
+
 
  .vaerker-scroll {
   grid-auto-flow: row;
@@ -279,7 +316,7 @@ button.købprodukt-knap {
   overflow-x: visible;
 
   
-}.nederstesektion {
-    padding-block: 4rem;
-  }}
+}
+
+}
 </style>
