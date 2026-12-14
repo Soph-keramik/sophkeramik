@@ -4,46 +4,32 @@ import logo from "../assets/svg-filer/logo.svg";
 import kurv from "../assets/svg-filer/kurv.svg";
 ---
 
-<!-- pt tager fra tideligere opgaver (tema 9) -->
 <header>
   <div class="topbanner">
     <p>Levering til 50 kr.</p>
-    <p>Håndværk til rimelige priser</p>
-    <p>Sendes til pakkeshop</p>
+    <p class="kun-desktop">Håndværk til rimelige priser</p>
+    <p class="kun-desktop">Sendes til pakkeshop</p>
   </div>
 
   <nav>
     <!-- Burger-knappen. De tre span'er bliver til de tre streger -->
-    <div>
-      <button class="burger" aria-label="Åbn menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
+    <button class="burger" aria-label="Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
-    <div class="grid-container">
-      <div></div>
-      <!-- Selve menuen -->
-      <ul class="menu">
-        <li>
-          <a href="/om_sophkeramik">MØD SOPH.KERAMIK</a>
-        </li>
-        <li>
-          <a href="/listview">PRODUKTER</a>
-        </li>
-      </ul>
+    <!-- Selve menuen -->
+    <ul class="menu">
+      <li class="punkt-venstre"><a href="/om_sophkeramik">MØD SOPH.KERAMIK</a></li>
+      <li class="punkt-hoejre"><a href="/listview">PRODUKTER</a></li>
+    </ul>
 
-      <div class="logo">
-        <a href="/src/pages/index.astro">
-          <img src={logo.src} alt="Soph Keramik logo" />
-        </a>
-      </div>
+    <a class="logo" href="/">
+      <img src={logo.src} alt="Soph Keramik, til forsiden" />
+    </a>
 
-      <div class="kurv">
-        <img src={kurv.src} alt="Indkøbskurv" />
-      </div>
-    </div>
+    <img class="kurv" src={kurv.src} alt="Indkøbskurv" />
   </nav>
 </header>
 
@@ -53,34 +39,85 @@ import kurv from "../assets/svg-filer/kurv.svg";
   /* Topbanneret */
   .topbanner {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    padding: 0.5rem 1rem;
     color: var(--varmelfenbenshvid50);
     background-color: var(--utbrandtsierra800);
-    padding-inline: 0.5rem;
   }
-  /* Navigationen */
+
+  .topbanner p {
+    margin: 0;
+  }
+
+  .kun-desktop {
+    display: none;
+  }
+
+  /* Navigationen: burger - logo - kurv */
+  header {
+  position: relative;
+  z-index: 10;
+}
   nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 1rem 1rem 3rem;
+
+    /* ikke den gradient vi har i generelt, da jeg har gjort den transperant så den kan gå over */
+background: linear-gradient(to bottom, var(--stovetbla400) 45%, transparent);  }
+
+  .logo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .logo img {
+    display: block;
+    width: 70px;
+    height: auto;
+  }
+
+  .kurv {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: 20px;
+    height: auto;
+  }
+
+  /* Burger-knappen */
+  .burger {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
     display: flex;
-    background: linear-gradient(to bottom, var(--stovetbla400), var(--varmelfenbenshvid50));
-    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0.75rem 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
   }
-  nav img {
-    width: 50px;
-    height: auto;
+
+  .burger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: black;
   }
-  nav img:nth-child(3) {
-    width: 30px;
-    height: auto;
-  }
-  /* Menuen */
+
   /* Menuen er skjult på mobil... */
   .menu {
     display: none;
-    width: 100%;
-    list-style: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
     flex-direction: column;
-    gap: 1rem;
-    padding-top: 1rem;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    list-style: none;
   }
 
   /* ...indtil den får klassen "aaben" */
@@ -90,67 +127,74 @@ import kurv from "../assets/svg-filer/kurv.svg";
 
   .menu a {
     color: black;
-    font-weight: bold;
     text-decoration: none;
-    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .menu a:hover {
-    color: white;
-  }
-
-  /****** BURGERMENU */
-  /* Burger-knappen: tre streger under hinanden */
-  .burger {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    border: none;
-    cursor: pointer;
-    padding: 0.5rem;
-  }
-
-  .burger span {
-    display: block;
-    width: 28px;
-    height: 3px;
-    background-color: black;
-    border-radius: 3px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
 
   /* ===== DESKTOP ===== */
   @media (min-width: 768px) {
-    /*BURGERMENU*/
+    .topbanner {
+      justify-content: space-between;
+      padding-inline: 2.75rem;
+    }
+
+    .kun-desktop {
+      display: block;
+    }
+
+    /* Afstanden mellem logo og menupunkter er column-gap */
+    nav {
+      column-gap: clamp(2rem, 9vw, 7rem);
+      padding: 1.75rem 2.75rem 8rem;
+    }
+
     .burger {
       display: none;
-      /* ^Burgeren skjules */
     }
 
-    /* Menuen */
-    .grid-container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      align-items: center;
-      /* ^punkterne i menuen er på en lige række */
-    }
-
-    ul.menu {
+    /* Menupunkterne lægger sig direkte i nav's grid */
+    .menu,
+    .menu.aaben {
       display: contents;
+    }
+
+    .punkt-venstre {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    .punkt-hoejre {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: start;
+    }
+
+    .logo img {
+      width: 80px;
+    }
+
+    .kurv {
+      margin-right: 2.75rem;
     }
   }
 </style>
 
-<!-- /*BURGERMENU*/ -->
-<!-- Burger menuen og dets javascript er blevet tage fra tideligere opagve (tema 9) -->
 <script>
   // Finder burger-knappen og menuen
   const burger = document.querySelector(".burger");
   const menu = document.querySelector(".menu");
 
-  // Når man klikker på burgeren, tilføjes eller fjernes klassen "aaben"
+  // Når man klikker på burgeren, åbnes eller lukkes menuen
   if (burger && menu) {
     burger.addEventListener("click", () => {
-      menu.classList.toggle("aaben");
+      const erAaben = menu.classList.toggle("aaben");
+      burger.setAttribute("aria-expanded", String(erAaben));
     });
   }
 </script>

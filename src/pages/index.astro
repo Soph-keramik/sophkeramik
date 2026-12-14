@@ -5,7 +5,6 @@ import "../pages/bestseller.astro";
 import "../pages/detailview.astro";
 import "../pages/listview.astro";
 import "../pages/om_sophkeramik.astro";
-import "../pages/workshops.astro";
 import Pagelayout from "../layout/pagelayout.astro";
 // Billeder
 import Header from "../components/Header.astro";
@@ -37,8 +36,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
     <img class="popover-billede" src={billed1.src} alt="Hænder på en keramikskål" />
   </div>
 
-  <img src={heroVideo.src} alt="Hænder på en keramikskål" />
-
+<img class="hero" src={heroVideo.src} alt="Hænder på en keramikskål" />
   <section class="forside-intro-sektion">
     <h2>Håndlavet keramik med kærlighed</h2>
     <p>
@@ -161,6 +159,9 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
     backdrop-filter: blur(15px);
   }
   /**** MOBILE ******/
+  .hero {
+  margin-top: -3rem;
+}
   .forside-intro-sektion {
     text-align: center;
     margin-block: 4rem;
@@ -261,6 +262,10 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
 
   /**** DESKTOP ******/
   @media (min-width: 768px) {
+
+    .hero {
+  margin-top: -8rem;
+}
     [popover] {
       max-height: 150vh;
       max-width: 100vw;

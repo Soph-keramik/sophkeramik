@@ -6,10 +6,8 @@ import Card from "../components/Produktkort.astro";
 import sloejfe from "../assets/svg-filer/sloejfe.svg";
 import { Image } from "astro:assets";
 
-
 /* supabase */
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
-
 const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
 
 const options = {
@@ -20,24 +18,15 @@ const options = {
 
 const produktTableName = "Produkter";
 const produktResponse = await fetch(apiurl + produktTableName, options);
-const produktData = await produktResponse.json();
+const produkter = await produktResponse.json();
 
-const produkter = produktData;
 const data = produkter[0];
 
-/* filtrer det viste produkt fra */
-const andreVaerker = produkter.filter((produkter) => {
-  return produkter.id !== data.id;
-}).slice(0, 3);
+/* hent fire værker - scriptet fjerner et af dem, så der er tre tilbage */
+const andreVaerker = produkter.slice(0, 4);
 ---
 
 <Pagelayout title="Detailview">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Detailview</title>
-  </head>
-
   <main>
     <a class="tilbage-pil" href="/listview">
       ← Tilbage til overblik
@@ -46,9 +35,9 @@ const andreVaerker = produkter.filter((produkter) => {
     <section>
       <div class="grid_1-1">
         <div class="produktbilleder venstre">
-<div class="aflangt-ramme">
-  <img class="aflangtbillede" src={data.side_img} alt={data.name} />
-</div>
+          <div class="aflangt-ramme">
+            <img class="aflangtbillede" src={data.side_img} alt={data.name} />
+          </div>
 
           <div class="produkt-billede">
             <img class="storbillede" src={data.img} alt={data.name} />
@@ -58,17 +47,17 @@ const andreVaerker = produkter.filter((produkter) => {
 
         <div class="højre">
           <div class="produkinfo">
-            <h2>Navn: {data.name}</h2>
-            <p>Pris: {data.price}</p>
-            <p>{data.description}</p>
+            <h2 id="navn">Navn: {data.name}</h2>
+            <p id="pris">Pris: {data.price}</p>
+            <p id="beskrivelse">{data.description}</p>
           </div>
 
           <div class="materialebeskrivelse">
             <p><b>Detaljer:</b></p>
-            <p>FARVE: {data.color}</p>
-            <p>PLEJE: {data.plejehenvisning}</p>
-            <p>INFO: {data.info}</p>
-            <p>MATERIALE: {data.materiale}</p>
+            <p id="farve">FARVE: {data.color}</p>
+            <p id="pleje">PLEJE: {data.plejehenvisning}</p>
+            <p id="info">INFO: {data.info}</p>
+            <p id="materiale">MATERIALE: {data.materiale}</p>
           </div>
 
           <button class="købprodukt-knap">Køb produkt</button>
@@ -80,16 +69,16 @@ const andreVaerker = produkter.filter((produkter) => {
 
     <section class="nederstesektion">
       <div class="andrevaerker1-1">
-      <h2 class="andrevaerker">Andre værker:</h2>
-      
-      <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
-</div>
+        <h2 class="andrevaerker">Andre værker:</h2>
+        <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
+      </div>
+
       <div class="vaerker-scroll">
-    
         {
           andreVaerker.map((produkter) => {
             return (
               <Card
+                id={produkter.id}
                 img={produkter.img}
                 img_hover={produkter.img_hover}
                 namn={produkter.name}
@@ -102,6 +91,74 @@ const andreVaerker = produkter.filter((produkter) => {
     </section>
   </main>
 </Pagelayout>
+
+<script>
+// SKAL SLETTES BARE NOTE IMENS JEG STADIG HAR DET KLART ashah
+// Jeg fandt ud af, at siden altid viste det første produkt, uanset hvad vi klikkede på.
+  // Det var, fordi vi kun havde const data = produkter[0] i toppen,
+  // og [0] betyder "det første i listen".
+  //
+  // 
+  //
+  // så jeg ændrede i listview og gjorde så  produktets id blev sendt med til kortet med d={data.id}
+  //
+  //  I Produktkort ændrede jeg linket, så id'et kommer med i adressen:
+  //      href={`/detailview?id=${id}`}
+  //    Før gik det til /detailview/3, og den side har vi ikke.
+  //
+  // Her i detailview lavede jeg scriptet herunder.
+  //    Det læser id'et i adressen, finder produktet med samme id
+  //    og skriver det hen over det første produkt.
+  //
+  // jeg rettede også "Andre værker", så den ikke viser
+  //    det produkt, man allerede er inde på.
+  //
+  // Jeg har ladet produkter[0] blive i toppen med vilje.
+  // Siden skal have et produkt at starte med, indtil scriptet er klar.
+  // Så slet den ikke, for så går siden i stykker!
+  //
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  if (id) {
+    const url = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/Produkter";
+    const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
+
+
+    const response = await fetch(url, { headers: { apikey: key } });
+    const produkter = await response.json();
+
+ 
+    const valgte = produkter.filter((produkt) => {
+      return produkt.id == id;
+    });
+
+    const produkt = valgte[0];
+
+
+    document.querySelector("#navn").textContent = "Navn: " + produkt.name;
+    document.querySelector("#pris").textContent = "Pris: " + produkt.price;
+    document.querySelector("#beskrivelse").textContent = produkt.description;
+    document.querySelector("#farve").textContent = "FARVE: " + produkt.color;
+    document.querySelector("#pleje").textContent = "PLEJE: " + produkt.plejehenvisning;
+    document.querySelector("#info").textContent = "INFO: " + produkt.info;
+    document.querySelector("#materiale").textContent = "MATERIALE: " + produkt.materiale;
+
+    /* sæt billeder ind */
+    document.querySelector(".aflangtbillede").src = produkt.side_img;
+    document.querySelector(".storbillede").src = produkt.img;
+    document.querySelector(".produkt-billede .hover").src = produkt.img_hover;
+
+    /* fjern det viste produkt fra "Andre værker" */
+    const sammeKort = document.querySelector(`.vaerker-scroll a[href="/detailview?id=${id}"]`);
+
+    if (sammeKort) {
+      sammeKort.closest("article").remove();
+    } else {
+      document.querySelector(".vaerker-scroll article:last-child").remove();
+    }
+  }
+</script>
 
 <style>
 /* GENERELT */
@@ -138,7 +195,7 @@ p {
 
 .aflangt-ramme {
   width: 32%;
-  overflow: hidden;        
+  overflow: hidden;
 }
 
 .aflangtbillede {
@@ -149,7 +206,7 @@ p {
 }
 
 .aflangt-ramme:hover .aflangtbillede {
-  transform: scale(1.3);   
+  transform: scale(1.3);
 }
 
 .produkt-billede {
@@ -233,24 +290,25 @@ button.købprodukt-knap {
   width: 70%;
   justify-self: end;
 }
+
 .andrevaerker {
-margin: 2rem;
-white-space: nowrap;}
+  margin: 2rem;
+  white-space: nowrap;
+}
 
 .vaerker-scroll {
   display: grid;
-  grid-auto-flow: column;   
-  grid-auto-columns: 75%;    
+  grid-auto-flow: column;
+  grid-auto-columns: 75%;
   gap: 1rem;
   padding-inline: 1rem;
   margin-bottom: 2rem;
-  overflow-x: auto;        
+  overflow-x: auto;
 }
 
 /* DESKTOP */
 
 @media (min-width: 768px) {
-
   .grid_1-1 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -285,38 +343,34 @@ white-space: nowrap;}
   }
 
   .andrevaerker1-1 {
-    display: block;                
-    position: relative;            
+    display: block;
+    position: relative;
   }
 
   .sloejfe {
-    position: absolute;          
-    right: 0;                     
-    top: 50%;                      
+    position: absolute;
+    right: 0;
+    top: 50%;
     transform: translateY(-50%);
-    width: 25%;                    
+    width: 25%;
     margin-right: 0;
-    pointer-events: none;        
+    pointer-events: none;
   }
 
   .nederstesektion {
-    padding-block: 2rem;         
+    padding-block: 2rem;
   }
 
-
- .vaerker-scroll {
-  grid-auto-flow: row;
-  grid-template-columns: repeat(3, 1fr);
-  justify-items: center; 
-  gap: 2rem;
-  width: 90%;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding-inline: 0;
-  overflow-x: visible;
-
-  
-}
-
+  .vaerker-scroll {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 2rem;
+    width: 90%;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: 0;
+    overflow-x: visible;
+  }
 }
 </style>

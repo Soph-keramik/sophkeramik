@@ -16,61 +16,84 @@ const options = {
 // tabell produkter
 const produkterResponse = await fetch(apiurl + produkterTableName, options);
 const produkterData = await produkterResponse.json();
-console.log("produkterData", produkterData);
 
 // tabell kategorier
 const kategorierResponse = await fetch(apiurl + kategorierTableName, options);
 const kategorierData = await kategorierResponse.json();
-
-console.log("kategorierData", kategorierData);
 ---
 
 <Pagelayout title="Listview">
-  <html lang="da">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>List view</title>
-    </head>
-    <body>
-      <main>
-        <section class="filterknappar">
-          {kategorierData.map((data) => {
-            return <button data-filter={data.id}>{data.category_name}</button>;
-          })}
-        </section>
+  <main>
+    <section class="filterknappar">
+      <button data-filter="alle">Alle</button>
+      {kategorierData.map((data) => {
+        return <button data-filter={data.id}>{data.category_name}</button>;
+      })}
+    </section>
 
-        <section class="produktsection">
-          {produkterData.map((data) => {
-            return <Produktkort img={data.img} img_hover={data.img_hover} alt={data.description} namn={data.name} alt={data.name} pris={data.price} alt={data.price} categoryid={data.category_id} />;
-          })}
-        </section>
+    <section class="produktsection">
+      {produkterData.map((data) => {
+        return (
 
-        <section class="infosection">
-          <img src="/src/assets/svg-filer/Sløjfe.svg" alt="slojferosa" />
-          <div class="infovenster">
-            <h2>Sådan køber du mit keramik</h2>
-            <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
-          </div>
-          <div class="infohoger">
-            <div class="inforuta">
-              <h4>Bestilling eller spørgsmål:</h4>
-              <p class="p-font">Send en besked eller ring på tlf. 20636824. Beskriv gerne, hvad du ønsker at bestille – både form, farvenuance mm.</p>
-            </div>
-            <div class="inforuta">
-              <h4>Køb af færdigt keramik:</h4>
-              <p class="p-font">Keramik til salg lægges løbende op hjemmesiden. Færdigt keramik kan også ses i værkstedet, som er åbent efter aftale.</p>
-            </div>
-            <div class="inforuta">
-              <h4>Fragt og afhentning:</h4>
-              <p class="p-font">Fragt fra 50 kr. – sendes til pakkeshop. Afhentning i værkstedet i Dragør efter aftale.</p>
-            </div>
-          </div>
-        </section>
-      </main>
-    </body>
-  </html>
+        // <Produktkort img={data.img} namn={data.name} pris={data.price} vores fejl! vi manglede id />
+          <Produktkort
+            id={data.id}
+            img={data.img}
+            img_hover={data.img_hover}
+            namn={data.name}
+            pris={data.price}
+            categoryid={data.category_id}
+          />
+        );
+      })}
+    </section>
+
+    <section class="infosection">
+      <img src="/src/assets/svg-filer/Sløjfe.svg" alt="slojferosa" />
+      <div class="infovenster">
+        <h2>Sådan køber du mit keramik</h2>
+        <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
+      </div>
+      <div class="infohoger">
+        <div class="inforuta">
+          <h4>Bestilling eller spørgsmål:</h4>
+          <p class="p-font">Send en besked eller ring på tlf. 20636824. Beskriv gerne, hvad du ønsker at bestille – både form, farvenuance mm.</p>
+        </div>
+        <div class="inforuta">
+          <h4>Køb af færdigt keramik:</h4>
+          <p class="p-font">Keramik til salg lægges løbende op hjemmesiden. Færdigt keramik kan også ses i værkstedet, som er åbent efter aftale.</p>
+        </div>
+        <div class="inforuta">
+          <h4>Fragt og afhentning:</h4>
+          <p class="p-font">Fragt fra 50 kr. – sendes til pakkeshop. Afhentning i værkstedet i Dragør efter aftale.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 </Pagelayout>
+
+<script>
+  // @ts-nocheck
+  /* find alle knapper og alle produktkort */
+  const knapper = document.querySelectorAll(".filterknappar button");
+  const kort = document.querySelectorAll(".produktkort");
+
+  knapper.forEach((knap) => {
+    knap.addEventListener("click", () => {
+      /* kategorien på den knap, der blev klikket på */
+      const valgt = knap.dataset.filter;
+
+      /* vis kun de kort, der har samme kategori */
+      kort.forEach((produkt) => {
+        if (valgt === "alle" || produkt.dataset.categoryId === valgt) {
+          produkt.style.display = "block";
+        } else {
+          produkt.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
 
 <style>
   /* ===== MOBIL ===== */
@@ -125,6 +148,7 @@ console.log("kategorierData", kategorierData);
   .pinfosection {
     margin-block: 15px;
   }
+
   .inforuta {
     background-color: var(--varmelfenbenshvid50);
     margin-bottom: 25px;
@@ -139,6 +163,7 @@ console.log("kategorierData", kategorierData);
       margin-left: 30px;
       cursor: pointer;
     }
+
     .produktsection {
       display: grid;
       grid-template-columns: repeat(3, 1fr);

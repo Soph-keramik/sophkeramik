@@ -5,8 +5,11 @@ const { id, img, img_hover, namn, pris, categoryid } = Astro.props;
 
 <!-- data-category-id skal användas för att javascript skal kunne identifera var produkts kategori -->
 <article class="produktkort" data-category-id={categoryid}>
-<a class="billede" href={`/detailview/${id}`}>
-  <img src={img} alt={namn} />
+
+  <!-- <a class="billede" href={`/detailview/${id}`}></a> vores fejl. Den adresse kræver en fil, der hedder detailview/[id].astro, og den har vi ikke.. -->
+<a class="billede" href={`/detailview?id=${id}`}>  <img src={img} alt={namn} />
+
+  
   {img_hover && <img class="hover" src={img_hover} alt="" />}
 </a>
   <h3>{namn}</h3>
