@@ -4,12 +4,11 @@ import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
 import Card from "../components/Produktkort.astro";
 
+export const prerender = false;
+
 /* supabase */
 const selectedID = Astro.url.searchParams.get("id");
-const apiurl = `https://...supabase.co/rest/v1/Produkter?id=eq.${selectedID}`;
-
-console.log(apiurl);
-console.log(selectedID);
+const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
 
 const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
 const options = {
@@ -20,17 +19,19 @@ const options = {
 
 const produktTableName = "Produkter";
 const produktResponse = await fetch(apiurl + produktTableName, options);
-const produktData = await produktResponse.json();
+const produkter = await produktResponse.json();
 
-const produkter = produktData;
-const data = produkter[0];
-("use strict");
+/* find det valgte produkt */
+const data = produkter.find((produkt) => String(produkt.id) === selectedID);
+
+/* hvis produktet ikke findes, gå tilbage til listen */
+if (!data) {
+  return Astro.redirect("/listview");
+}
 
 /* filtrer det viste produkt fra */
 const andreVaerker = produkter
-  .filter((produkter) => {
-    return produkter.id !== data.id;
-  })
+  .filter((produkt) => produkt.id !== data.id)
   .slice(0, 3);
 ---
 
