@@ -20,7 +20,7 @@ const { img, img_hover, namn, pris, categoryid } = Astro.props;
     background-color: var(--utbrandtsierra100);
     width: 100%;
   }
-
+ 
   .billede {
     position: relative;
     width: 90%;
@@ -42,18 +42,16 @@ const { img, img_hover, namn, pris, categoryid } = Astro.props;
     opacity: 0;
     transition: opacity 0.9s ease;
   }
-
   .produktkort:hover .hover {
     opacity: 1;
   }
-
-  .produktkort h3 {
+  .produktkort h3  {
     margin-left: 8%;
     margin-bottom: 2px;
   }
- .produktkort h3:hover {
- text-decoration: underline;
-  }
+ .produktkort:hover h3 {
+  text-decoration: underline;
+}
   .produktkort p {
     margin-left: 8%;
     margin-bottom: 16px;
