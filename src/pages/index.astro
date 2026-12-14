@@ -1,5 +1,13 @@
 ---
+// Import af sider
 import "../styles/global.css";
+import "../pages/bestseller.astro";
+import "../pages/detailview.astro";
+import "../pages/listview.astro";
+import "../pages/om_sophkeramik.astro";
+import "../pages/workshops.astro";
+import Pagelayout from "../layout/pagelayout.astro";
+// Billeder
 import Header from "../components/Header.astro";
 import heroVideo from "../assets/forside/hero-video.png";
 import billed1 from "../assets/forside/haender.webp";
@@ -7,7 +15,7 @@ import billed2 from "../assets/forside/tallerkener.webp";
 import billed3 from "../assets/forside/læs_kollektion.webp";
 import billed4 from "../assets/forside/skåle.webp";
 import billed5 from "../assets/forside/bestsellers.webp";
-// billeder til collage i sidste sektion //
+// billeder til collage i sidste sektion
 import billed6 from "../assets/forside/efteraar-uden-baggrund.webp";
 import billed7 from "../assets/forside/ovn.webp";
 import billed8 from "../assets/forside/kopper-paa-raekke.webp";
@@ -18,101 +26,98 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
 import bottomVideo from "../assets/forside/bottom-video.webp";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Soph Keramik</title>
-  </head>
-  <body>
-    <Header />
-    <main>
-      <div id="medlem-popover" popover>
-        <button class="luk-knap" type="button" popovertarget="medlem-popover" popovertargetaction="hide">
-          Luk
-        </button>
-        <h2>Bliv en del af mit univers</h2>
-        <p>Tilmeld dig mit nyhedsbrev og få de seneste nyheder om nye drops, samt 10% på første køb.</p>
-        <button class="tilmeld-knap">Tilmeld dig her....</button>
-        <img class="popover-billede" src={billed1.src} alt="Hænder på en keramikskål" />
-      </div>
+<Pagelayout>
+  <div id="medlem-popover" popover>
+    <button class="luk-knap" type="button" popovertarget="medlem-popover" popovertargetaction="hide">
+      Luk
+    </button>
+    <h2>Bliv en del af mit univers</h2>
+    <p>Tilmeld dig mit nyhedsbrev og få de seneste nyheder om nye drops, samt 10% på første køb.</p>
+    <button class="tilmeld-knap">Tilmeld dig her....</button>
+    <img class="popover-billede" src={billed1.src} alt="Hænder på en keramikskål" />
+  </div>
 
-      <img src={heroVideo.src} alt="Hænder på en keramikskål" />
+  <img src={heroVideo.src} alt="Hænder på en keramikskål" />
 
-      <section class="forside-intro-sektion">
-        <h2>Håndlavet keramik med kærlighed</h2>
-        <p>
-          Keramik med omhu og kærlighed.
-          <br /> Alt keramikken er lavet med passion og alt er unik!.
-        </p>
-      </section>
-      <section class="soph-sektion">
-        <img src={billed1.src} alt="Hænder på en keramikskål" />
-        <div class="soph-container">
-          <h2>Hvad er Soph Keramik?</h2>
-          <p>Med inspiration fra kystens bløde former og øje for den lille hverdagsluksus skaber jeg unikt, farverig brugskeramik med synlige spor fra hænderne. Hvert enkelt værk er bundet sammen af kærlighed og omhu – symboliseret ved sløjfen, der danner prikken over i’et i den håndlavede proces.</p>
-          <a href="/src/pages/om_soph_keramik.astro" class="læsmere-knap">
-            Læs mere
-          </a>
-        </div>
-      </section>
-      <section class="swipe-container">
-        <div>
-          <img src={billed2.src} alt="Tallerkener" width="260" height="350" />
-          <a href="http://" class="se-produkt-knap">
-            Se produkter
-          </a>
-        </div>
-        <div>
-          <img src={billed3.src} alt="kopper og kurs" width="260" height="350" />
-          <a href="http://" class="se-produkt-knap">
-            Se produkter
-          </a>
-        </div>
-        <div>
-          <img src={billed4.src} alt="Skåle" width="260" height="350" />
-          <a href="http://" class="se-produkt-knap">
-            Se produkter
-          </a>
-        </div>
-      </section>
-      <section class="bestseller-sektion">
-        <div class="bestseller-text-container">
-          <h2>Bestsellers</h2>
-          <p>Hop ind og se mine bestsellers!</p>
-          <a href="http://" class="se-produkt-knap">
-            Se produkter
-          </a>
-        </div>
-        <img src={billed5.src} alt="bestsellers" />
-      </section>
-      <section class="instagram-sektion">
-        <div class="billed-container">
-          <img src={billed6.src} alt="lyserød kop" />
-          <img src={billed7.src} alt="ovn" />
-          <img src={billed8.src} alt="kopper paa raekke" />
-          <img src={billed9.src} alt="Brun kop" />
-          <img src={billed10.src} alt="kasse med kopper)" />
-          <img src={billed11.src} alt="person ved ovnen" />
-        </div>
-        <div class="instagram-text-container">
-          <h2>Find mig på instagram</h2>
-          <p>Følg med i processen og find inspiration</p>
-          <a href="http://" class="instagram-knap">
-            @Soph.keramik
-          </a>
-        </div>
-      </section>
-      <img src={bottomVideo.src} alt="video med håndlavet keramik" />
-    </main>
-  </body>
-</html>
-
+  <section class="forside-intro-sektion">
+    <h2>Håndlavet keramik med kærlighed</h2>
+    <p>
+      Keramik med omhu og kærlighed.
+      <br /> Alt keramikken er lavet med passion og alt er unik!.
+    </p>
+  </section>
+  <section class="soph-sektion">
+    <img src={billed1.src} alt="Hænder på en keramikskål" />
+    <div class="soph-container">
+      <h2>Hvad er Soph Keramik?</h2>
+      <p>Med inspiration fra kystens bløde former og øje for den lille hverdagsluksus skaber jeg unikt, farverig brugskeramik med synlige spor fra hænderne. Hvert enkelt værk er bundet sammen af kærlighed og omhu – symboliseret ved sløjfen, der danner prikken over i’et i den håndlavede proces.</p>
+      <a href="/src/pages/om_soph_keramik.astro" class="læsmere-knap">
+        Læs mere
+      </a>
+    </div>
+  </section>
+  <section class="swipe-container">
+    <div>
+      <img src={billed2.src} alt="Tallerkener" width="260" height="350" />
+      <a href="http://" class="se-produkt-knap">
+        Se produkter
+      </a>
+    </div>
+    <div>
+      <img src={billed3.src} alt="kopper og kurs" width="260" height="350" />
+      <a href="http://" class="se-produkt-knap">
+        Se produkter
+      </a>
+    </div>
+    <div>
+      <img src={billed4.src} alt="Skåle" width="260" height="350" />
+      <a href="http://" class="se-produkt-knap">
+        Se produkter
+      </a>
+    </div>
+  </section>
+  <section class="bestseller-sektion">
+    <div class="bestseller-text-container">
+      <h2>Bestsellers</h2>
+      <p>Hop ind og se mine bestsellers!</p>
+      <a href="/src/pages/bestseller.astro" class="se-produkt-knap">
+        Se produkter
+      </a>
+    </div>
+    <img src={billed5.src} alt="bestsellers" />
+  </section>
+  <section class="instagram-sektion">
+    <div class="billed-container">
+      <img src={billed6.src} alt="lyserød kop" />
+      <img src={billed7.src} alt="ovn" />
+      <img src={billed8.src} alt="kopper paa raekke" />
+      <img src={billed9.src} alt="Brun kop" />
+      <img src={billed10.src} alt="kasse med kopper)" />
+      <img src={billed11.src} alt="person ved ovnen" />
+    </div>
+    <div class="instagram-text-container">
+      <h2>Find mig på instagram</h2>
+      <p>Følg med i processen og find inspiration</p>
+      <a href="http://" class="instagram-knap">
+        @Soph.keramik
+      </a>
+    </div>
+  </section>
+  <img src={bottomVideo.src} alt="video med håndlavet keramik" />
+</Pagelayout>
 <!-- Styling -->
 <style>
   /* Generelt */
   body {
     background-color: var(--varmelfenbenshvid50);
+  }
+
+  /* CTA knap - instagram */
+  .instagram-knap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--morkhindbaerrod800);
   }
   /* Styling af popover */
   #medlem-popover {
@@ -255,7 +260,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
   }
 
   /**** DESKTOP ******/
-  @media (min-width: 800px) {
+  @media (min-width: 768px) {
     [popover] {
       max-height: 150vh;
       max-width: 100vw;
@@ -289,7 +294,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
       position: sticky;
       /* ^teksten ruller langs ned med billedet, når man scroller */
       top: 100px;
-      padding-inline: auto;
+      /* ^Gør teksten ruller og sticky virker*/
     }
     /***** Instagram-sektion ******/
     .instagram-sektion {
@@ -318,7 +323,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
     }
     /* billed galleri i instasektionen */
     .billed-container img:nth-child(1) {
-      grid-column: 1 / 3;
+      grid-column: 2 / 3;
       grid-row: 1 / 2;
     }
 
@@ -338,7 +343,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
 
     .billed-container img:nth-child(5) {
       grid-column: 5 / 6;
-      grid-row: 2 / 4;
+      grid-row: 2 / 3;
     }
 
     .billed-container img:nth-child(6) {
