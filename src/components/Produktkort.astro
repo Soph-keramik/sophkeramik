@@ -5,10 +5,10 @@ const { id, img, img_hover, namn, pris, categoryid } = Astro.props;
 
 <!-- data-category-id skal användas för att javascript skal kunne identifera var produkts kategori -->
 <article class="produktkort" data-category-id={categoryid}>
-<a class="billede" href={`/detailview/${id}`}>
-  <img src={img} alt={namn} />
-  {img_hover && <img class="hover" src={img_hover} alt="" />}
-</a>
+  <a class="billede" href={`/detailview?id=${id}`}>
+    <img src={img} alt={namn} />
+    {img_hover && <img class="hover" src={img_hover} alt="" />}
+  </a>
   <h3>{namn}</h3>
   <p class="p-font">{pris}</p>
 </article>
@@ -20,16 +20,14 @@ const { id, img, img_hover, namn, pris, categoryid } = Astro.props;
     background-color: var(--utbrandtsierra100);
     width: 100%;
   }
- 
+
   .billede {
     position: relative;
     width: 90%;
     margin: 16px auto;
     overflow: hidden;
-  display: block;
-}
-
-
+    display: block;
+  }
 
   .billede img {
     display: block;
@@ -48,13 +46,13 @@ const { id, img, img_hover, namn, pris, categoryid } = Astro.props;
   .produktkort:hover .hover {
     opacity: 1;
   }
-  .produktkort h3  {
+  .produktkort h3 {
     margin-left: 8%;
     margin-bottom: 2px;
   }
- .produktkort:hover h3 {
-  text-decoration: underline;
-}
+  .produktkort:hover h3 {
+    text-decoration: underline;
+  }
   .produktkort p {
     margin-left: 8%;
     margin-bottom: 16px;

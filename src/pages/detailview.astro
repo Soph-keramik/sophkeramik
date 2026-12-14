@@ -3,19 +3,19 @@
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
 import Card from "../components/Produktkort.astro";
-import sloejfe from "../assets/svg-filer/sloejfe.svg";
-import { Image } from "astro:assets";
-
 
 /* supabase */
-const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
+const selectedID = Astro.url.searchParams.get("id");
+const apiurl = `https://...supabase.co/rest/v1/Produkter?id=eq.${selectedID}`;
+
+console.log(apiurl);
+console.log(selectedID);
 
 const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
-
 const options = {
   headers: {
-    apikey: key
-  }
+    apikey: key,
+  },
 };
 
 const produktTableName = "Produkter";
@@ -24,11 +24,14 @@ const produktData = await produktResponse.json();
 
 const produkter = produktData;
 const data = produkter[0];
+("use strict");
 
 /* filtrer det viste produkt fra */
-const andreVaerker = produkter.filter((produkter) => {
-  return produkter.id !== data.id;
-}).slice(0, 3);
+const andreVaerker = produkter
+  .filter((produkter) => {
+    return produkter.id !== data.id;
+  })
+  .slice(0, 3);
 ---
 
 <Pagelayout title="Detailview">
@@ -46,9 +49,7 @@ const andreVaerker = produkter.filter((produkter) => {
     <section>
       <div class="grid_1-1">
         <div class="produktbilleder venstre">
-<div class="aflangt-ramme">
-  <img class="aflangtbillede" src={data.side_img} alt={data.name} />
-</div>
+          <img class="aflangtbillede" src={data.side_img} alt={data.name} />
 
           <div class="produkt-billede">
             <img class="storbillede" src={data.img} alt={data.name} />
@@ -64,7 +65,9 @@ const andreVaerker = produkter.filter((produkter) => {
           </div>
 
           <div class="materialebeskrivelse">
-            <p><b>Detaljer:</b></p>
+            <p>
+              <b>Detaljer:</b>
+            </p>
             <p>FARVE: {data.color}</p>
             <p>PLEJE: {data.plejehenvisning}</p>
             <p>INFO: {data.info}</p>
@@ -79,244 +82,204 @@ const andreVaerker = produkter.filter((produkter) => {
     <span class="banner"></span>
 
     <section class="nederstesektion">
-      <div class="andrevaerker1-1">
       <h2 class="andrevaerker">Andre værker:</h2>
-      
-      <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
-</div>
+
       <div class="vaerker-scroll">
-    
-        {
-          andreVaerker.map((produkter) => {
-            return (
-              <Card
-                img={produkter.img}
-                img_hover={produkter.img_hover}
-                namn={produkter.name}
-                pris={produkter.price}
-              />
-            );
-          })
-        }
+        {andreVaerker.map((produkter) => {
+          return <Card img={produkter.img} img_hover={produkter.img_hover} namn={produkter.name} pris={produkter.price} />;
+        })}
       </div>
     </section>
   </main>
 </Pagelayout>
 
 <style>
-/* GENERELT */
+  /* GENERELT */
 
-p {
-  max-width: 55ch;
-  width: 100%;
-}
-
-/* TILBAGE KNAP */
-
-.tilbage-pil {
-  display: inline-block;
-  margin: 1.5rem 1rem;
-  text-decoration: none;
-  color: #000;
-  font-size: 1rem;
-}
-
-.tilbage-pil:hover {
-  text-decoration: underline;
-}
-
-/* PRODUKTBILLEDER */
-
-.produktbilleder {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 1rem;
-  width: 100%;
-  margin-bottom: 1rem;
-}
-
-.aflangt-ramme {
-  width: 32%;
-  overflow: hidden;        
-}
-
-.aflangtbillede {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform 0.9s ease;
-}
-
-.aflangt-ramme:hover .aflangtbillede {
-  transform: scale(1.3);   
-}
-
-.produkt-billede {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.produkt-billede img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: opacity 0.9s ease, transform 0.9s ease;
-}
-
-.produkt-billede .hover {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-.produkt-billede:hover .hover {
-  opacity: 1;
-  transform: scale(2.08);
-}
-
-/* PRODUKTINFO */
-
-.produkinfo {
-  margin-bottom: 2rem;
-  padding-inline: 1rem;
-}
-
-.produkinfo h2 {
-  margin-bottom: 1.5rem;
-}
-
-.produkinfo p {
-  margin-bottom: 1rem;
-}
-
-/* MATERIALEBESKRIVELSE */
-
-.materialebeskrivelse {
-  background-color: var(--utbrandtsierra100);
-  margin-inline: 1rem;
-  padding: 1.5rem;
-  min-width: 0;
-}
-
-.materialebeskrivelse p {
-  margin-bottom: 1rem;
-}
-
-/* KØB KNAP */
-
-button.købprodukt-knap {
-  margin-top: 1.5rem;
-  margin-left: 1rem;
-}
-
-/* BANNER */
-
-.banner {
-  display: block;
-  width: 100%;
-  height: 30px;
-  background-color: var(--utbrandtsierra200);
-  margin-top: 2rem;
-}
-
-/* ANDRE VÆRKER */
-
-.andrevaerker1-1 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.sloejfe {
-  width: 70%;
-  justify-self: end;
-}
-.andrevaerker {
-margin: 2rem;
-white-space: nowrap;}
-
-.vaerker-scroll {
-  display: grid;
-  grid-auto-flow: column;   
-  grid-auto-columns: 75%;    
-  gap: 1rem;
-  padding-inline: 1rem;
-  margin-bottom: 2rem;
-  overflow-x: auto;        
-}
-
-/* DESKTOP */
-
-@media (min-width: 768px) {
-
-  .grid_1-1 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+  p {
+    max-width: 55ch;
+    width: 100%;
   }
 
-  .venstre {
-    grid-column: 1;
-    min-width: 0;
+  /* TILBAGE KNAP */
+
+  .tilbage-pil {
+    display: inline-block;
+    margin: 1.5rem 1rem;
+    text-decoration: none;
+    color: #000;
+    font-size: 1rem;
   }
 
-  .højre {
-    grid-column: 2;
-    min-width: 0;
+  .tilbage-pil:hover {
+    text-decoration: underline;
   }
+
+  /* PRODUKTBILLEDER */
 
   .produktbilleder {
-    max-width: none;
-    margin-inline: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1rem;
   }
+
+  .aflangtbillede {
+    width: 31.7%;
+    height: auto;
+  }
+
+  .produkt-billede {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .produkt-billede img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s ease;
+  }
+
+  .produkt-billede .hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .produkt-billede:hover .hover {
+    opacity: 1;
+    transform: scale(2.08);
+  }
+
+  /* PRODUKTINFO */
 
   .produkinfo {
-    margin: 2rem;
+    margin-bottom: 2rem;
+    padding-inline: 1rem;
   }
 
-  button.købprodukt-knap {
-    margin-left: 2rem;
+  .produkinfo h2 {
+    margin-bottom: 1.5rem;
   }
+
+  .produkinfo p {
+    margin-bottom: 1rem;
+  }
+
+  /* MATERIALEBESKRIVELSE */
 
   .materialebeskrivelse {
+    background-color: var(--utbrandtsierra100);
+    margin-inline: 1rem;
+    padding: 1.5rem;
+    min-width: 0;
+  }
+
+  .materialebeskrivelse p {
+    margin-bottom: 1rem;
+  }
+
+  /* KØB KNAP */
+
+  button.købprodukt-knap {
+    margin-top: 1.5rem;
+    margin-left: 1rem;
+  }
+
+  /* BANNER */
+
+  .banner {
+    display: block;
+    width: 100%;
+    height: 30px;
+    background-color: var(--utbrandtsierra200);
+    margin-top: 2rem;
+  }
+
+  /* ANDRE VÆRKER */
+
+  .andrevaerker {
     margin: 2rem;
   }
 
-  .andrevaerker1-1 {
-    display: block;                
-    position: relative;            
+  .vaerker-scroll {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 75%;
+    gap: 1rem;
+    padding-inline: 1rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
   }
 
-  .sloejfe {
-    position: absolute;          
-    right: 0;                     
-    top: 50%;                      
-    transform: translateY(-50%);
-    width: 25%;                    
-    margin-right: 0;
-    pointer-events: none;        
+  .se-produkt-knap {
+    display: block;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    width: 60%;
+    justify-self: center;
   }
 
-  .nederstesektion {
-    padding-block: 2rem;         
+  /* DESKTOP */
+
+  @media (min-width: 768px) {
+    .grid_1-1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .venstre {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .højre {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .produktbilleder {
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    .produkinfo {
+      margin: 2rem;
+    }
+
+    button.købprodukt-knap {
+      margin-left: 2rem;
+    }
+
+    .materialebeskrivelse {
+      margin: 2rem;
+    }
+
+    .andrevaerker {
+      margin-left: 2rem;
+    }
+
+    .vaerker-scroll {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+      gap: 2rem;
+      width: 90%;
+      max-width: 1100px;
+      margin-inline: auto;
+      padding-inline: 0;
+      overflow-x: visible;
+    }
+    .nederstesektion {
+      padding-block: 4rem;
+    }
   }
-
-
- .vaerker-scroll {
-  grid-auto-flow: row;
-  grid-template-columns: repeat(3, 1fr);
-  justify-items: center; 
-  gap: 2rem;
-  width: 90%;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding-inline: 0;
-  overflow-x: visible;
-
-  
-}
-
-}
 </style>
