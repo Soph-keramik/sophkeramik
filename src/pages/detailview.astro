@@ -231,7 +231,7 @@ const andreVaerker = produkter.slice(0, 4);
 
 .produkt-billede:hover .hover {
   opacity: 1;
-  transform: scale(2.08);
+  transform: scale(1.08);
 }
 
 /* PRODUKTINFO */
@@ -306,6 +306,7 @@ button.købprodukt-knap {
   overflow-x: auto;
 }
 
+
 /* DESKTOP */
 
 @media (min-width: 768px) {
@@ -313,6 +314,7 @@ button.købprodukt-knap {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
+    padding: 20px;;
   }
 
   /* TILBAGE KNAP */
@@ -328,21 +330,31 @@ button.købprodukt-knap {
   .tilbage-pil:hover {
     text-decoration: underline;
   }
+p{max-width: 55ch;}
+    /* PRODUKTBILLEDER */
 
-  /* PRODUKTBILLEDER */
-
-  .produktbilleder {
+   .produktbilleder {
     display: flex;
-    flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 1rem;
     width: 100%;
+    max-width: 550px;
+    margin-left: 25%; /* skubber billederne mod midten */
     margin-bottom: 1rem;
+  }
+  .aflangt-ramme {
+    position: relative;
+    flex: 0 0 25%; /* bredden på det smalle billede */
+    overflow: hidden;
   }
 
   .aflangtbillede {
-    width: 98.7%;
-    height: auto;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
   }
 
   .produkt-billede {
@@ -364,19 +376,22 @@ button.købprodukt-knap {
   .produkt-billede .hover {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     opacity: 0;
   }
 
   .produkt-billede:hover .hover {
     opacity: 1;
-    transform: scale(2.08);
+    transform: scale(1.1);
   }
-
   /* PRODUKTINFO */
 
   .produkinfo {
     margin-bottom: 2rem;
     padding-inline: 1rem;
+    max-width: 45ch;
   }
 
   .produkinfo h2 {
@@ -391,9 +406,8 @@ button.købprodukt-knap {
 
   .materialebeskrivelse {
     background-color: var(--utbrandtsierra100);
-    margin-inline: 1rem;
-    padding: 1.5rem;
-    min-width: 0;
+    margin-left: 1rem;  width: fit-content;
+
   }
 
   .materialebeskrivelse p {
