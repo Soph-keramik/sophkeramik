@@ -23,15 +23,7 @@ import kurv from "../assets/svg-filer/kurv.svg";
     </div>
 
     <div class="grid-container">
-      <div class="logo">
-        <a href="/src/pages/index.astro">
-          <img src={logo.src} alt="Soph Keramik logo" />
-        </a>
-      </div>
-      <div class="kurv">
-        <img src={kurv.src} alt="Indkøbskurv" />
-      </div>
-
+      <div></div>
       <!-- Selve menuen -->
       <ul class="menu">
         <li>
@@ -41,6 +33,16 @@ import kurv from "../assets/svg-filer/kurv.svg";
           <a href="/src/pages/listview.astro">PRODUKTER</a>
         </li>
       </ul>
+
+      <div class="logo">
+        <a href="/src/pages/index.astro">
+          <img src={logo.src} alt="Soph Keramik logo" />
+        </a>
+      </div>
+
+      <div class="kurv">
+        <img src={kurv.src} alt="Indkøbskurv" />
+      </div>
     </div>
   </nav>
 </header>
@@ -59,10 +61,8 @@ import kurv from "../assets/svg-filer/kurv.svg";
   /* Navigationen */
   nav {
     display: flex;
-    justify-content: space-between; /* logo til venstre, burger til højre */
-    align-items: center;
-    flex-wrap: wrap; /* menuen kan lægge sig på en ny linje under logo og burger */
     background: linear-gradient(to bottom, var(--stovetbla400), var(--varmelfenbenshvid50));
+    justify-content: center;
   }
   nav img {
     width: 50px;
@@ -129,41 +129,13 @@ import kurv from "../assets/svg-filer/kurv.svg";
     /* Menuen */
     .grid-container {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
       /* ^punkterne i menuen er på en lige række */
-      justify-content: center;
     }
 
     ul.menu {
       display: contents;
-    }
-
-    /* Kolonne 2: MØD SOPH.KERAMIK */
-    .menu li:nth-child(1) {
-      grid-column: 2;
-      grid-row: 1;
-      justify-self: center;
-    }
-
-    /* Kolonne 3: Logo */
-    .logo {
-      grid-column: 3;
-      grid-row: 1;
-      justify-self: center;
-    }
-
-    /* Kolonne 4: PRODUKTER */
-    .menu li:nth-child(2) {
-      grid-column: 4;
-      grid-row: 1;
-      justify-self: center;
-    }
-
-    /* Kolonne 5: Kurv */
-    .kurv {
-      grid-column: 5;
-      grid-row: 1;
     }
   }
 </style>
@@ -176,7 +148,9 @@ import kurv from "../assets/svg-filer/kurv.svg";
   const menu = document.querySelector(".menu");
 
   // Når man klikker på burgeren, tilføjes eller fjernes klassen "aaben"
-  burger.addEventListener("click", () => {
-    menu.classList.toggle("aaben");
-  });
+  if (burger && menu) {
+    burger.addEventListener("click", () => {
+      menu.classList.toggle("aaben");
+    });
+  }
 </script>
