@@ -27,22 +27,32 @@ console.log("kategorierData", kategorierData);
 
 <Pagelayout title="Listview">
   <html lang="da">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>List view</title>
-    </head>
     <body>
       <main>
+        <a class="tilbage-pil" href="/listview">
+          ← Tilbage til overblik
+        </a>
+        <h1 id="kategorititel">Alle produkter</h1>
+        <p id="kategoribeskrivelse">Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.</p>
+
         <section class="filterknappar">
+          <button data-filter="" data-all-products="true" data-category-name="Alle produkter" data-category-description="Se alle mine keramiske produkter.">
+            Alle produkter
+          </button>
+
           {kategorierData.map((data) => {
-            return <button data-filter={data.id}>{data.category_name}</button>;
+            return (
+              <button data-filter={data.id} data-category-name={data.category_name} data-category-description={data.category_description}>
+                {" "}
+                {data.category_name}
+              </button>
+            );
           })}
         </section>
 
         <section class="produktsection">
           {produkterData.map((data) => {
-            return <Produktkort img={data.img} alt={data.description} namn={data.name} alt={data.name} pris={data.price} alt={data.price} categoryid={data.category_id} />;
+            return <Produktkort img={data.img} alt={data.description} namn={data.name} alt={data.name} pris={data.price} alt={data.price} categoryid={data.category_id} id={data.id} />;
           })}
         </section>
 
@@ -74,7 +84,17 @@ console.log("kategorierData", kategorierData);
 
 <style>
   /* ===== MOBIL ===== */
+  .tilbage-pil {
+    display: inline-block;
+    margin: 1.5rem 2rem;
+    color: black;
+    text-decoration: none;
+    font-size: 1rem;
+  }
 
+  .tilbage-pil:hover {
+    text-decoration: underline;
+  }
   .filterknappar button {
     background: none;
     border: none;
@@ -85,9 +105,9 @@ console.log("kategorierData", kategorierData);
   }
 
   /* .filterknappar button.active {
-             text-decoration: underline;
-             text-underline-offset: 5px;
-           } */
+               text-decoration: underline;
+               text-underline-offset: 5px;
+             } */
 
   .produktsection {
     display: grid;
@@ -168,8 +188,58 @@ console.log("kategorierData", kategorierData);
     }
 
     .infovenster p {
-      margin-right: 35%;
+      margin-right: 20%;
       margin-left: 5px;
     }
   }
 </style>
+
+<script>
+  document.querySelector(".produktsection").addEventListener("click");
+
+  // ----------------------------------------------------------------------------------------
+  ("use strict");
+
+  // Hämta alla filterknappar
+  document.querySelectorAll<HTMLButtonElement>(".filterknappar button").forEach((button) => {
+    button.addEventListener("click", buttonklick);
+  });
+
+  // Funktionen körs när man klickar på en knapp
+  function buttonklick(evt: MouseEvent) {
+    const button = evt.currentTarget as HTMLButtonElement;
+
+    // Ta bort active från alla knappar
+    document.querySelectorAll<HTMLButtonElement>(".filterknappar button").forEach((button) => {
+      button.classList.remove("active");
+    });
+
+    // Lägg till active på den klickade knappen
+    button.classList.add("active");
+
+    // Hämta information från den klickade knappen
+    const categoryId = button.dataset.filter;
+    const categoryName = button.dataset.categoryName;
+
+    const categoryDescription = button.dataset.categoryDescription;
+    const showAll = button.dataset.allProducts === "true";
+
+    // Ändra rubrik och beskrivning
+    const h1 = document.querySelector("#kategorititel");
+    const p = document.querySelector("#kategoribeskrivelse");
+
+    if (h1) h1.textContent = categoryName || "";
+    if (p) p.textContent = categoryDescription || "";
+
+    // Filtrera produkterna
+    document.querySelectorAll<HTMLElement>(".produktkort").forEach((card) => {
+      const productCategoryId = card.dataset.categoryId;
+
+      if (showAll) {
+        card.hidden = false;
+      } else {
+        card.hidden = productCategoryId !== categoryId;
+      }
+    });
+  }
+</script>
