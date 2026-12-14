@@ -7,7 +7,7 @@ const { img, img_hover, namn, pris, categoryid } = Astro.props;
 <article class="produktkort" data-category-id={categoryid}>
   <div class="billede">
     <img src={img} alt={namn} />
-    {img_hover && <img class="hover" src={img_hover} alt="" />}
+    {img_hover && <img class="hover" src={img_hover} alt="billede af produkt med hvid baggrund" />}
   </div>
   <h3>{namn}</h3>
   <p class="p-font">{pris}</p>
@@ -51,7 +51,9 @@ const { img, img_hover, namn, pris, categoryid } = Astro.props;
     margin-left: 8%;
     margin-bottom: 2px;
   }
-
+ .produktkort h3:hover {
+ text-decoration: underline;
+  }
   .produktkort p {
     margin-left: 8%;
     margin-bottom: 16px;

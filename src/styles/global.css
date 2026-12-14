@@ -137,9 +137,9 @@ h2 {
 }
 
 h3 {
-  font-family: "Caveat", cursive;
+  font-family: "DM Sans", sans-serif;
   font-size: var(--h3-font-size);
-  font-weight: bold;
+  font-weight: 500;
   font-style: normal;
   line-height: var(--lineheight);
 }
@@ -251,7 +251,7 @@ p {
   }
 
   h3 {
-    font-family: "Caveat", cursive;
+    font-family: "DM Sans", sans-serif;
     font-size: var(--h3-desktop-font-size);
     font-weight: bold;
     font-style: normal;
