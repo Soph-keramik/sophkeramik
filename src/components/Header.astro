@@ -14,44 +14,89 @@ import kurv from "../assets/svg-filer/kurv.svg";
 
   <nav>
     <!-- Burger-knappen. De tre span'er bliver til de tre streger -->
-    <button class="burger" aria-label="Åbn menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <img src={logo.src} alt="Soph Keramik logo" />
-    <img src={kurv.src} alt="Soph Keramik logo" />
-    <!-- Selve menuen -->
-    <ul class="menu">
-      <li>
-        <a href="/src/pages/om_soph_keramik.astro">MØD SOPH.KERAMIK</a>
-      </li>
-      <li>
-        <a href="/src/pages/listview.astro">PRODUKTER</a>
-      </li>
-    </ul>
+    <div>
+      <button class="burger" aria-label="Åbn menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="grid-container">
+      <div class="logo">
+        <a href="/src/pages/index.astro">
+          <img src={logo.src} alt="Soph Keramik logo" />
+        </a>
+      </div>
+      <div class="kurv">
+        <img src={kurv.src} alt="Indkøbskurv" />
+      </div>
+
+      <!-- Selve menuen -->
+      <ul class="menu">
+        <li>
+          <a href="/src/pages/om_soph_keramik.astro">MØD SOPH.KERAMIK</a>
+        </li>
+        <li>
+          <a href="/src/pages/listview.astro">PRODUKTER</a>
+        </li>
+      </ul>
+    </div>
   </nav>
 </header>
 
 <style>
   /* ===== MOBIL ===== */
 
+  /* Topbanneret */
   .topbanner {
     display: flex;
     justify-content: space-between;
     color: var(--varmelfenbenshvid50);
     background-color: var(--utbrandtsierra800);
+    padding-inline: 0.5rem;
   }
-
+  /* Navigationen */
   nav {
     display: flex;
     justify-content: space-between; /* logo til venstre, burger til højre */
     align-items: center;
     flex-wrap: wrap; /* menuen kan lægge sig på en ny linje under logo og burger */
+    background: linear-gradient(to bottom, var(--stovetbla400), var(--varmelfenbenshvid50));
   }
   nav img {
     width: 50px;
     height: auto;
+  }
+  nav img:nth-child(3) {
+    width: 30px;
+    height: auto;
+  }
+  /* Menuen */
+  /* Menuen er skjult på mobil... */
+  .menu {
+    display: none;
+    width: 100%;
+    list-style: none;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  /* ...indtil den får klassen "aaben" */
+  .menu.aaben {
+    display: flex;
+  }
+
+  .menu a {
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .menu a:hover {
+    color: white;
   }
 
   /****** BURGERMENU */
@@ -69,52 +114,62 @@ import kurv from "../assets/svg-filer/kurv.svg";
     display: block;
     width: 28px;
     height: 3px;
-    color: black;
+    background-color: black;
     border-radius: 3px;
   }
 
-  /* Menuen er skjult på mobil... */
-  .menu {
-    display: none;
-    width: 100%;
-    list-style: none;
-    flex-direction: column;
-    gap: 1rem;
-    padding-top: 1rem;
-  }
-
-  /* ...indtil den får klassen "aaben" */
-  .menu.aaben {
-    display: flex;
-  }
-
-  .menu a {
-    color: var(--mørkegrå-farve);
-    font-weight: bold;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .menu a:hover {
-    color: var(--disco-950-farve);
-  }
-
   /* ===== DESKTOP ===== */
-  @media (min-width: 1000px) {
+  @media (min-width: 768px) {
     /*BURGERMENU*/
-    /* Burgeren skjules */
     .burger {
       display: none;
+      /* ^Burgeren skjules */
     }
-    .menu {
-      display: block;
+
+    /* Menuen */
+    .grid-container {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      /* ^punkterne i menuen er på en lige række */
+      justify-content: center;
+    }
+
+    ul.menu {
+      display: contents;
+    }
+
+    /* Kolonne 2: MØD SOPH.KERAMIK */
+    .menu li:nth-child(1) {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+    }
+
+    /* Kolonne 3: Logo */
+    .logo {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: center;
+    }
+
+    /* Kolonne 4: PRODUKTER */
+    .menu li:nth-child(2) {
+      grid-column: 4;
+      grid-row: 1;
+      justify-self: center;
+    }
+
+    /* Kolonne 5: Kurv */
+    .kurv {
+      grid-column: 5;
+      grid-row: 1;
     }
   }
 </style>
 
 <!-- /*BURGERMENU*/ -->
+<!-- Burger menuen og dets javascript er blevet tage fra tideligere opagve (tema 9) -->
 <script>
   // Finder burger-knappen og menuen
   const burger = document.querySelector(".burger");

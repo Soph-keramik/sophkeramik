@@ -39,7 +39,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
 
       <img src={heroVideo.src} alt="Hænder på en keramikskål" />
 
-      <section class="intro-sektion">
+      <section class="forside-intro-sektion">
         <h2>Håndlavet keramik med kærlighed</h2>
         <p>
           Keramik med omhu og kærlighed.
@@ -52,7 +52,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
           <h2>Hvad er Soph Keramik?</h2>
           <p>Med inspiration fra kystens bløde former og øje for den lille hverdagsluksus skaber jeg unikt, farverig brugskeramik med synlige spor fra hænderne. Hvert enkelt værk er bundet sammen af kærlighed og omhu – symboliseret ved sløjfen, der danner prikken over i’et i den håndlavede proces.</p>
           <a href="/src/pages/om_soph_keramik.astro" class="læsmere-knap">
-            Lær mere
+            Læs mere
           </a>
         </div>
       </section>
@@ -131,6 +131,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
     /* ^ begrænser størrelsen af popoveren i højde og bredde */
     width: 40ch;
     border-radius: 15px;
+    line-height: 2rem;
   }
 
   [popover] .luk-knap {
@@ -155,7 +156,7 @@ import bottomVideo from "../assets/forside/bottom-video.webp";
     backdrop-filter: blur(15px);
   }
   /**** MOBILE ******/
-  .intro-sektion {
+  .forside-intro-sektion {
     text-align: center;
     margin-block: 4rem;
   }
