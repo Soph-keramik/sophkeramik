@@ -2,10 +2,10 @@
 import Pagelayout from "../layout/pagelayout.astro";
 import "../styles/global.css";
 import Produktkort from "../components/Produktkort.astro";
-import { Image } from "astro:assets";
 
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
 const produkterTableName = "Produkter";
+const kategorierTableName = "Kategorier";
 const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
 const options = {
   headers: {
@@ -13,9 +13,16 @@ const options = {
   },
 };
 
+// tabell produkter
 const produkterResponse = await fetch(apiurl + produkterTableName, options);
 const produkterData = await produkterResponse.json();
 console.log("produkterData", produkterData);
+
+// tabell kategorier
+const kategorierResponse = await fetch(apiurl + kategorierTableName, options);
+const kategorierData = await kategorierResponse.json();
+
+console.log("kategorierData", kategorierData);
 ---
 
 <Pagelayout title="Listview">
@@ -27,28 +34,38 @@ console.log("produkterData", produkterData);
     </head>
     <body>
       <main>
-        <h1></h1>
-        <p class="p-font"></p>
-        <h4></h4>
-        <h4></h4>
-        <h4></h4>
-
-        <section class="produktsection">
-          {produkterData.map((data) => {
-            return <Produktkort img={data.img} alt={data.description} namn={data.name} alt={data.name} pris={data.price} alt={data.price} />;
+        <section class="filterknappar">
+          {kategorierData.map((data) => {
+            return <button data-filter={data.id}>{data.category_name}</button>;
           })}
         </section>
 
-        <section>
-          <h2>Sådan køber du mit keramik</h2>
-          <p class="p-font">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
-          <button></button>
-          <h4></h4>
-          <p class="p-font"></p>
-          <h4></h4>
-          <p class="p-font"></p>
-          <h4></h4>
-          <p class="p-font"></p>
+        <section class="produktsection">
+          {produkterData.map((data) => {
+            return <Produktkort img={data.img} alt={data.description} namn={data.name} alt={data.name} pris={data.price} alt={data.price} categoryid={data.category_id} />;
+          })}
+        </section>
+
+        <section class="infosection">
+          <img src="/src/assets/svg-filer/Sløjfe.svg" alt="slojferosa" />
+          <div class="infovenster">
+            <h2>Sådan køber du mit keramik</h2>
+            <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
+          </div>
+          <div class="infohoger">
+            <div class="inforuta">
+              <h4>Bestilling eller spørgsmål:</h4>
+              <p class="p-font">Send en besked eller ring på tlf. 20636824. Beskriv gerne, hvad du ønsker at bestille – både form, farvenuance mm.</p>
+            </div>
+            <div class="inforuta">
+              <h4>Køb af færdigt keramik:</h4>
+              <p class="p-font">Keramik til salg lægges løbende op hjemmesiden. Færdigt keramik kan også ses i værkstedet, som er åbent efter aftale.</p>
+            </div>
+            <div class="inforuta">
+              <h4>Fragt og afhentning:</h4>
+              <p class="p-font">Fragt fra 50 kr. – sendes til pakkeshop. Afhentning i værkstedet i Dragør efter aftale.</p>
+            </div>
+          </div>
         </section>
       </main>
     </body>
@@ -56,9 +73,103 @@ console.log("produkterData", produkterData);
 </Pagelayout>
 
 <style>
+  /* ===== MOBIL ===== */
+
+  .filterknappar button {
+    background: none;
+    border: none;
+    padding: 12px;
+    font-family: "Caveat", cursive;
+    font-size: var(--h4-font-size);
+    cursor: pointer;
+  }
+
+  /* .filterknappar button.active {
+             text-decoration: underline;
+             text-underline-offset: 5px;
+           } */
+
   .produktsection {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0 auto;
     gap: 20px;
+    width: 90%;
+    justify-items: center;
+  }
+
+  .infosection {
+    background-color: var(--utbrandtsierra200);
+    padding-top: 90px;
+    padding-bottom: 50px;
+    padding-inline: 50px;
+    margin-top: 50px;
+    position: relative;
+  }
+
+  .infosection img {
+    width: 50%;
+    position: absolute;
+    right: -80px;
+    top: -37px;
+  }
+
+  .infosection h2 {
+    margin-bottom: 10px;
+  }
+
+  .infosection h4 {
+    margin-bottom: 5px;
+  }
+
+  .pinfosection {
+    margin-block: 15px;
+  }
+  .inforuta {
+    background-color: var(--varmelfenbenshvid50);
+    margin-bottom: 25px;
+    padding: 25px 15px;
+  }
+
+  /* ===== DESKTOP ===== */
+
+  @media (min-width: 768px) {
+    .filterknappar button {
+      padding: 20px;
+      margin-left: 30px;
+      cursor: pointer;
+    }
+    .produktsection {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0 auto;
+      gap: 25px;
+      box-sizing: border-box;
+    }
+
+    .infosection {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+    }
+
+    .infosection img {
+      width: 28%;
+      position: absolute;
+      right: -170px;
+      top: -90px;
+    }
+
+    .infohoger {
+      padding-right: 60px;
+    }
+
+    .infovenster {
+      margin: 50px 70px;
+    }
+
+    .infovenster p {
+      margin-right: 35%;
+      margin-left: 5px;
+    }
   }
 </style>

@@ -1,9 +1,10 @@
 ---
 import "..//styles/global.css";
-const { img, namn, pris } = Astro.props;
+const { img, namn, pris, categoryid } = Astro.props;
 ---
 
-<article class="produktkort">
+<!-- data-category-id skal användas för att javascript skal kunne identifera var produkts kategori -->
+<article class="produktkort" data-category-id={categoryid}>
   <img src={img} alt="" />
   <h3>{namn}</h3>
   <p class="p-font">{pris}</p>
@@ -14,29 +15,44 @@ const { img, namn, pris } = Astro.props;
 
   .produktkort {
     background-color: var(--utbrandtsierra100);
-    width: 70%;
-  }
-  .produktkort img {
-    display: block;
-    margin: 16px auto;
+    border: 10px solid var(--utbrandtsierra100);
+    margin-bottom: 10px;
+    box-sizing: border-box;
   }
 
   .produktkort h3 {
-    margin-left: 16px;
-    margin-bottom: 2px;
+    margin-left: 5px;
+    padding-top: 5px;
+    margin-bottom: 5px;
   }
 
   .produktkort p {
-    margin-left: 17px;
-    margin-bottom: 16px;
+    margin-left: 5px;
+    margin-bottom: 10px;
   }
 
   /* ===== DESKTOP ===== */
 
   @media (min-width: 768px) {
+    .produktkort {
+      width: 80%;
+    }
+
     .produktkort img {
       width: 90%;
       height: auto;
+      display: block;
+      margin: 10px auto;
+    }
+
+    .produktkort p {
+      margin-left: 15px;
+      margin-bottom: 8px;
+    }
+
+    .produktkort h3 {
+      margin-left: 15px;
+      margin-bottom: 5px;
     }
   }
 </style>
