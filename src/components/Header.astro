@@ -1,0 +1,127 @@
+---
+import "../styles/global.css";
+import logo from "../assets/svg-filer/logo.svg";
+import kurv from "../assets/svg-filer/kurv.svg";
+---
+
+<!-- pt tager fra tideligere opgaver (tema 9) -->
+<header>
+  <div class="topbanner">
+    <p>Levering til 50 kr.</p>
+    <p>Håndværk til rimelige priser</p>
+    <p>Sendes til pakkeshop</p>
+  </div>
+
+  <nav>
+    <!-- Burger-knappen. De tre span'er bliver til de tre streger -->
+    <button class="burger" aria-label="Åbn menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <img src={logo.src} alt="Soph Keramik logo" />
+    <img src={kurv.src} alt="Soph Keramik logo" />
+    <!-- Selve menuen -->
+    <ul class="menu">
+      <li>
+        <a href="/src/pages/om_soph_keramik.astro">MØD SOPH.KERAMIK</a>
+      </li>
+      <li>
+        <a href="/src/pages/listview.astro">PRODUKTER</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* ===== MOBIL ===== */
+
+  .topbanner {
+    display: flex;
+    justify-content: space-between;
+    color: var(--varmelfenbenshvid50);
+    background-color: var(--utbrandtsierra800);
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between; /* logo til venstre, burger til højre */
+    align-items: center;
+    flex-wrap: wrap; /* menuen kan lægge sig på en ny linje under logo og burger */
+  }
+  nav img {
+    width: 50px;
+    height: auto;
+  }
+
+  /****** BURGERMENU */
+  /* Burger-knappen: tre streger under hinanden */
+  .burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .burger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    color: black;
+    border-radius: 3px;
+  }
+
+  /* Menuen er skjult på mobil... */
+  .menu {
+    display: none;
+    width: 100%;
+    list-style: none;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  /* ...indtil den får klassen "aaben" */
+  .menu.aaben {
+    display: flex;
+  }
+
+  .menu a {
+    color: var(--mørkegrå-farve);
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .menu a:hover {
+    color: var(--disco-950-farve);
+  }
+
+  /* ===== DESKTOP ===== */
+  @media (min-width: 1000px) {
+    /*BURGERMENU*/
+    /* Burgeren skjules */
+    .burger {
+      display: none;
+    }
+    .menu {
+      display: block;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+</style>
+
+<!-- /*BURGERMENU*/ -->
+<script>
+  // Finder burger-knappen og menuen
+  const burger = document.querySelector(".burger");
+  const menu = document.querySelector(".menu");
+
+  // Når man klikker på burgeren, tilføjes eller fjernes klassen "aaben"
+  burger.addEventListener("click", () => {
+    menu.classList.toggle("aaben");
+  });
+</script>
