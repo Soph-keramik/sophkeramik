@@ -142,7 +142,7 @@ const andreVaerker = produkter.slice(0, 4);
     document.querySelector("#info").textContent = "INFO: " + produkt.info;
     document.querySelector("#materiale").textContent = "MATERIALE: " + produkt.materiale;
 
-    /* sæt billeder ind */
+
     document.querySelector(".aflangtbillede").src = produkt.side_img;
     document.querySelector(".storbillede").src = produkt.img;
     document.querySelector(".produkt-billede .hover").src = produkt.img_hover;
@@ -159,12 +159,6 @@ const andreVaerker = produkter.slice(0, 4);
 </script>
 
 <style>
-  /* GENERELT */
-
-p {
-  max-width: 55ch;
-  width: 100%;
-}
 
 /* TILBAGE KNAP */
 
@@ -174,6 +168,8 @@ p {
   text-decoration: none;
   color: #000;
   font-size: 1rem;
+      cursor: pointer;  transition: transform 0.2s ease;
+
 }
 
 .tilbage-pil:hover {
@@ -194,13 +190,16 @@ p {
 .aflangt-ramme {
   width: 32%;
   overflow: hidden;
+      cursor: pointer;  transition: transform 0.2s ease;
+
 }
 
 .aflangtbillede {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.9s ease;
+  transition: transform 0.9s ease;    cursor: pointer;  transition: transform 0.2s ease;
+
 }
 
 .aflangt-ramme:hover .aflangtbillede {

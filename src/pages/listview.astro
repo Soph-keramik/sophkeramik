@@ -2,6 +2,9 @@
 import Pagelayout from "../layout/pagelayout.astro";
 import "../styles/global.css";
 import Produktkort from "../components/Produktkort.astro";
+import { Image } from "astro:assets";
+import sloejfe from "../assets/svg-filer/sloejfe.svg";
+
 
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
 const produkterTableName = "Produkter";
@@ -25,8 +28,7 @@ const kategorierData = await kategorierResponse.json();
 <Pagelayout title="Listview">
   <main>
     <section class="filterknappar">
-      <button data-filter="alle">Alle</button>
-      {kategorierData.map((data) => {
+<button class="active" data-filter="alle">Alle</button>      {kategorierData.map((data) => {
         return <button data-filter={data.id}>{data.category_name}</button>;
       })}
     </section>
@@ -49,7 +51,7 @@ const kategorierData = await kategorierResponse.json();
     </section>
 
     <section class="infosection">
-      <img src="/src/assets/svg-filer/Sløjfe.svg" alt="slojferosa" />
+        <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
       <div class="infovenster">
         <h2>Sådan køber du mit keramik</h2>
         <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
@@ -72,28 +74,6 @@ const kategorierData = await kategorierResponse.json();
   </main>
 </Pagelayout>
 
-<script>
-  // @ts-nocheck
-  /* find alle knapper og alle produktkort */
-  const knapper = document.querySelectorAll(".filterknappar button");
-  const kort = document.querySelectorAll(".produktkort");
-
-  knapper.forEach((knap) => {
-    knap.addEventListener("click", () => {
-      /* kategorien på den knap, der blev klikket på */
-      const valgt = knap.dataset.filter;
-
-      /* vis kun de kort, der har samme kategori */
-      kort.forEach((produkt) => {
-        if (valgt === "alle" || produkt.dataset.categoryId === valgt) {
-          produkt.style.display = "block";
-        } else {
-          produkt.style.display = "none";
-        }
-      });
-    });
-  });
-</script>
 
 <style>
   /* ===== MOBIL ===== */
@@ -103,6 +83,8 @@ const kategorierData = await kategorierResponse.json();
     color: black;
     text-decoration: none;
     font-size: 1rem;
+        cursor: pointer;  transition: transform 0.2s ease;
+
   }
 
   .tilbage-pil:hover {
@@ -112,15 +94,19 @@ const kategorierData = await kategorierResponse.json();
     background: none;
     border: none;
     padding: 12px;
-    font-family: "Caveat", cursive;
     font-size: var(--h4-font-size);
-    cursor: pointer;
+    cursor: pointer;  transition: transform 0.2s ease;
   }
 
-  /* .filterknappar button.active {
+
+
+.filterknappar button:hover {
+  transform: scale(1.15);
+}
+  .filterknappar button.active {
                text-decoration: underline;
                text-underline-offset: 5px;
-             } */
+             }
 
   .produktsection {
     display: grid;
@@ -141,6 +127,8 @@ const kategorierData = await kategorierResponse.json();
   }
 
   .infosection img {
+        cursor: pointer;  transition: transform 0.2s ease;
+
     width: 50%;
     position: absolute;
     right: -80px;
@@ -208,3 +196,28 @@ const kategorierData = await kategorierResponse.json();
     }
   }
 </style>
+<script>
+  // @ts-nocheck
+  /* find alle knapper og alle produktkort */
+  const knapper = document.querySelectorAll(".filterknappar button");
+  const kort = document.querySelectorAll(".produktkort");
+
+  knapper.forEach((knap) => {
+    knap.addEventListener("click", () => {
+      knapper.forEach((k) => k.classList.remove("active"));
+      knap.classList.add("active");
+
+      /* kategorien på den knap, der blev klikket på */
+      const valgt = knap.dataset.filter;
+
+      /* vis kun de kort, der har samme kategori */
+      kort.forEach((produkt) => {
+        if (valgt === "alle" || produkt.dataset.categoryId === valgt) {
+          produkt.style.display = "block";
+        } else {
+          produkt.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
