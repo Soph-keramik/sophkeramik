@@ -1,11 +1,14 @@
 ---
 import "..//styles/global.css";
-const { img, namn, pris, categoryid } = Astro.props;
+const { img, img_hover, namn, pris, categoryid } = Astro.props;
 ---
 
 <!-- data-category-id skal användas för att javascript skal kunne identifera var produkts kategori -->
 <article class="produktkort" data-category-id={categoryid}>
-  <img src={img} alt="" />
+  <div class="billede">
+    <img src={img} alt={namn} />
+    {img_hover && <img class="hover" src={img_hover} alt="" />}
+  </div>
   <h3>{namn}</h3>
   <p class="p-font">{pris}</p>
 </article>
@@ -15,44 +18,55 @@ const { img, namn, pris, categoryid } = Astro.props;
 
   .produktkort {
     background-color: var(--utbrandtsierra100);
-    border: 10px solid var(--utbrandtsierra100);
-    margin-bottom: 10px;
-    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .billede {
+    position: relative;
+    width: 90%;
+    margin: 16px auto;
+    overflow: hidden;
+  }
+
+  .billede img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .billede .hover {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  .produktkort:hover .hover {
+    opacity: 1;
   }
 
   .produktkort h3 {
-    margin-left: 5px;
-    padding-top: 5px;
-    margin-bottom: 5px;
+    margin-left: 8%;
+    margin-bottom: 2px;
   }
 
   .produktkort p {
-    margin-left: 5px;
-    margin-bottom: 10px;
+    margin-left: 8%;
+    margin-bottom: 16px;
   }
 
   /* ===== DESKTOP ===== */
 
   @media (min-width: 768px) {
     .produktkort {
-      width: 80%;
+      width: 70%;
     }
 
-    .produktkort img {
-      width: 90%;
-      height: auto;
-      display: block;
-      margin: 10px auto;
-    }
-
+    .produktkort h3,
     .produktkort p {
-      margin-left: 15px;
-      margin-bottom: 8px;
-    }
-
-    .produktkort h3 {
-      margin-left: 15px;
-      margin-bottom: 5px;
+      margin-left: 16px;
     }
   }
 </style>

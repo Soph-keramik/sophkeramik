@@ -1,10 +1,10 @@
 ---
-/*import css og layout*/
+/* import css og layout */
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
+import Card from "../components/Produktkort.astro";
 
-
-/*superbase*/
+/* supabase */
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
 
 const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
@@ -19,235 +19,267 @@ const produktTableName = "Produkter";
 const produktResponse = await fetch(apiurl + produktTableName, options);
 const produktData = await produktResponse.json();
 
+const produkter = produktData;
+const data = produkter[0];
 
-const data = produktData[0];
-
-
-console.log("produktData", produktData);
-console.log("data", data);
-
-console.log("Status:", produktResponse.status);
-console.log("Svar:", produktData);
-
-
-
+/* filtrer det viste produkt fra */
+const andreVaerker = produkter.filter((produkter) => {
+  return produkter.id !== data.id;
+}).slice(0, 3);
 ---
 
-
- <Pagelayout title="Detailview">
-    <head>
+<Pagelayout title="Detailview">
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Detailview</title>
   </head>
+
   <main>
-<a class="tilbage-pil" href="/listview">
-  ← Tilbage til overblik
-</a>   
-<section>
-<div class="grid_1-1">
+    <a class="tilbage-pil" href="/listview">
+      ← Tilbage til overblik
+    </a>
 
-   <div class="produktbilleder venstre">
-    <img class="aflangtbillede" src={data.side_img} alt={data.name} />
+    <section>
+      <div class="grid_1-1">
+        <div class="produktbilleder venstre">
+          <img class="aflangtbillede" src={data.side_img} alt={data.name} />
 
-<img class="storbillede" src={data.img} alt={data.name} />
+          <div class="produkt-billede">
+            <img class="storbillede" src={data.img} alt={data.name} />
+            <img class="hover" src={data.img_hover} alt={data.name} />
+          </div>
+        </div>
 
-</div>
-<div class="højre">
-<div class="produkinfo">
-<h2>Navn: {data.name}</h2>
+        <div class="højre">
+          <div class="produkinfo">
+            <h2>Navn: {data.name}</h2>
+            <p>Pris: {data.price}</p>
+            <p>{data.description}</p>
+          </div>
 
+          <div class="materialebeskrivelse">
+            <p><b>Detaljer:</b></p>
+            <p>FARVE: {data.color}</p>
+            <p>PLEJE: {data.plejehenvisning}</p>
+            <p>INFO: {data.info}</p>
+            <p>MATERIALE: {data.materiale}</p>
+          </div>
 
+          <button class="købprodukt-knap">Køb produkt</button>
+        </div>
+      </div>
+    </section>
 
-<p>Pris: {data.price} DKK</p>
+    <span class="banner"></span>
 
-<p>{data.description}</p>
+    <section class="nederstesektion">
+      <h2 class="andrevaerker">Andre værker:</h2>
 
-</div>
-
-<div class="materialebeskrivelse">
-  <p> <b>Detaljer:</b>
-  </p>
-  <p> FARVE: {data.color}</p>
-<p> PLEJE: {data.plejehenvisning}</p>
-<p> INFO: {data.info}</p>
-<p> MATERIALE: {data.materiale}</p>
-
-</div>
-  <button class="købprodukt-knap">Køb produkt</button>
-</div>
-</div>
- </section>
-
-<span class="banner"></span>
-<section class="nederstesektion">
-  <h2 class="andrevaerker">Andre værker:</h2>
-<div class="vaerker-scroll">
-
-  <div>
-    <img src={data.img} alt="produkt billede" />
-    <button class="se-produkt-knap">Se produkt</button>
-  </div>
-
-  <div>
-    <img src={data.img} alt="produkt billede" />
-    <button class="se-produkt-knap">Se produkt</button>
-  </div>
-
-  <div>
-    <img src={data.img} alt="produkt billede" />
-    <button class="se-produkt-knap">Se produkt</button>
-  </div>
-
-</div>
-</section>
+      <div class="vaerker-scroll">
+        {
+          andreVaerker.map((produkter) => {
+            return (
+              <Card
+                img={produkter.img}
+                img_hover={produkter.img_hover}
+                namn={produkter.name}
+                pris={produkter.price}
+              />
+            );
+          })
+        }
+      </div>
+    </section>
   </main>
 </Pagelayout>
 
 <style>
-  p{
-width: 55ch;  }
+/* GENERELT */
+
+p {
+  max-width: 55ch;
+  width: 100%;
+}
+
+/* TILBAGE KNAP */
+
 .tilbage-pil {
   display: inline-block;
-  margin: 1.5rem 2rem;
-  color: black;
+  margin: 1.5rem 1rem;
   text-decoration: none;
+  color: #000;
   font-size: 1rem;
 }
 
 .tilbage-pil:hover {
   text-decoration: underline;
 }
-  .produktbilleder{
-    display: flex;
-    flex-direction: row;
-    gap: 1rem;
-    margin-bottom: 1rem;
-justify-content: center;  }
-  .storbillede {
-   width: 70%;
-    height: auto;
-  }
-  .aflangtbillede {
-    width:15%;
-    height: auto;
-  }
 
-  .produkinfo{
-    margin-bottom: 2rem;
-    padding-inline: 2rem;
-  
-  }
-  .produkinfo h2{
-    margin-bottom: 1.5rem;
-  }
-  .produkinfo p{
-    margin-bottom: 1rem;
+/* PRODUKTBILLEDER */
 
-  }
-
-  .materialebeskrivelse{
-background-color: var(--utbrandtsierra100);
-    margin-inline: 2rem;
-    padding: 2rem;
-}
-.materialebeskrivelse p{
+.produktbilleder {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
   margin-bottom: 1rem;
 }
-button.købprodukt-knap{
-  margin-top: 1.5rem;
-  margin-left: 2rem;
+
+.aflangtbillede {
+  width: 31.7%;
+  height: auto;
 }
+
+.produkt-billede {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.produkt-billede img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.produkt-billede .hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.produkt-billede:hover .hover {
+  opacity: 1;
+  transform: scale(2.08);
+}
+
+/* PRODUKTINFO */
+
+.produkinfo {
+  margin-bottom: 2rem;
+  padding-inline: 1rem;
+}
+
+.produkinfo h2 {
+  margin-bottom: 1.5rem;
+}
+
+.produkinfo p {
+  margin-bottom: 1rem;
+}
+
+/* MATERIALEBESKRIVELSE */
+
+.materialebeskrivelse {
+  background-color: var(--utbrandtsierra100);
+  margin-inline: 1rem;
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+.materialebeskrivelse p {
+  margin-bottom: 1rem;
+}
+
+/* KØB KNAP */
+
+button.købprodukt-knap {
+  margin-top: 1.5rem;
+  margin-left: 1rem;
+}
+
+/* BANNER */
+
 .banner {
   display: block;
   width: 100%;
   height: 30px;
-background-color: var(--utbrandtsierra200);
-margin-top: 2rem;
+  background-color: var(--utbrandtsierra200);
+  margin-top: 2rem;
 }
-.andrevaerker{
-  margin-left: 2rem;
-  margin-block: 2rem;
+
+/* ANDRE VÆRKER */
+
+.andrevaerker {
+  margin: 2rem;
 }
 
 .vaerker-scroll {
   display: grid;
-  grid-template-columns: repeat(3, 300px);
-  overflow-x: auto;
+  grid-auto-flow: column;   
+  grid-auto-columns: 75%;    
   gap: 1rem;
+  padding-inline: 1rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;        
 }
 
-.vaerker-scroll img {
-  
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-}
-.se-produkt-knap {
+.se-produkt-knap{
+  display: block;
   margin-top: 0.5rem;
   margin-bottom: 2rem;
   width: 60%;
   justify-self: center;
 }
-@media (min-width: 800px) {
+
+/* DESKTOP */
+
+@media (min-width: 768px) {
+
   .grid_1-1 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    padding: 2rem;
+    align-items: start;
   }
 
   .venstre {
     grid-column: 1;
+    min-width: 0;
   }
 
   .højre {
     grid-column: 2;
+    min-width: 0;
   }
 
   .produktbilleder {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    align-items: flex-start;
-  }
-
-  .storbillede {
-    width: 63.2%;
-  }
-
-  .aflangtbillede {
-    width: 15%;
-  }
-
-  .materialebeskrivelse {
+    max-width: none;
     margin-inline: 0;
-    padding: 4rem;
   }
 
   .produkinfo {
-    padding-inline: 0;
+    margin: 2rem;
   }
-.andrevaerker{
-  margin-left: 2rem;
-  margin-block: 2rem;
 
-}
+  button.købprodukt-knap {
+    margin-left: 2rem;
+  }
 
-.vaerker-scroll {
-  display: grid;
-  grid-template-columns: repeat(3, 350px);
-  justify-content: center;
-  gap: 1rem;
-}
+  .materialebeskrivelse {
+    margin: 2rem;
+  }
 
-.vaerker-scroll img {
-  width: 100%;
-  height: 300px;
-}
+  .andrevaerker {
+    margin-left: 2rem;
+  }
 
-.nederstesektion {
-padding-block: 4rem;
-}
+ .vaerker-scroll {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center; 
+  gap: 2rem;
+  width: 90%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 0;
+  overflow-x: visible;
 
+  
+}.nederstesektion {
+    padding-block: 4rem;
+  }}
 </style>
