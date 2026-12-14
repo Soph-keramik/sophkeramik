@@ -14,29 +14,35 @@ const { img, namn, pris } = Astro.props;
 
   .produktkort {
     background-color: var(--utbrandtsierra100);
-    width: 70%;
+    width: 100%;
   }
   .produktkort img {
     display: block;
+    width: 90%;
+    height: auto;
     margin: 16px auto;
   }
 
   .produktkort h3 {
-    margin-left: 16px;
+    margin-left: 8%;
     margin-bottom: 2px;
   }
 
   .produktkort p {
-    margin-left: 17px;
+    margin-left: 8%;
     margin-bottom: 16px;
   }
 
   /* ===== DESKTOP ===== */
 
   @media (min-width: 768px) {
-    .produktkort img {
-      width: 90%;
-      height: auto;
+    .produktkort {
+      width: 70%;
+    }
+
+    .produktkort h3,
+    .produktkort p {
+      margin-left: 16px;
     }
   }
 </style>
