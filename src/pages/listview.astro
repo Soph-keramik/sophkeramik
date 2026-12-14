@@ -5,7 +5,6 @@ import Produktkort from "../components/Produktkort.astro";
 import { Image } from "astro:assets";
 import sloejfe from "../assets/svg-filer/sloejfe.svg";
 
-
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
 const produkterTableName = "Produkter";
 const kategorierTableName = "Kategorier";
@@ -23,35 +22,51 @@ const produkterData = await produkterResponse.json();
 // tabell kategorier
 const kategorierResponse = await fetch(apiurl + kategorierTableName, options);
 const kategorierData = await kategorierResponse.json();
+
+// bestsellers
+const bestsellerID = [9, 1, 28, 4, 7];
 ---
 
 <Pagelayout title="Listview">
   <main>
+    <section class="produkt-intro">
+      <h1 id="kategori-rubrik">Alle produkter</h1>
+      <p id="kategori-text">Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.</p>
+    </section>
+
     <section class="filterknappar">
-<button class="active" data-filter="alle">Alle</button>      {kategorierData.map((data) => {
-        return <button data-filter={data.id}>{data.category_name}</button>;
+      <button class="active" data-filter="alle" data-h1="Alle produkter" data-p="Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.">
+        Alle
+      </button>
+      <button
+        data-filter="bestsellers"
+        data-h1="Bestsellers"
+        data-p="Mine bestsellers fra 2026, dom er tilbage på lager igen.
+Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og unikt."
+      >
+        Bestsellers
+      </button>
+      {kategorierData.map((data) => {
+        return (
+          <button data-filter={data.id} data-h1={data.category_name} data-p={data.category_description}>
+            {" "}
+            {data.category_name}
+          </button>
+        );
       })}
     </section>
 
     <section class="produktsection">
       {produkterData.map((data) => {
         return (
-
-        // <Produktkort img={data.img} namn={data.name} pris={data.price} vores fejl! vi manglede id />
-          <Produktkort
-            id={data.id}
-            img={data.img}
-            img_hover={data.img_hover}
-            namn={data.name}
-            pris={data.price}
-            categoryid={data.category_id}
-          />
+          // <Produktkort img={data.img} namn={data.name} pris={data.price} vores fejl! vi manglede id />
+          <Produktkort id={data.id} img={data.img} img_hover={data.img_hover} namn={data.name} pris={data.price} categoryid={data.category_id} bestseller={bestsellerID.includes(data.id)} />
         );
       })}
     </section>
 
     <section class="infosection">
-        <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
+      <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
       <div class="infovenster">
         <h2>Sådan køber du mit keramik</h2>
         <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
@@ -74,7 +89,6 @@ const kategorierData = await kategorierResponse.json();
   </main>
 </Pagelayout>
 
-
 <style>
   /* ===== MOBIL ===== */
   .tilbage-pil {
@@ -83,30 +97,41 @@ const kategorierData = await kategorierResponse.json();
     color: black;
     text-decoration: none;
     font-size: 1rem;
-        cursor: pointer;  transition: transform 0.2s ease;
-
+    cursor: pointer;
+    transition: transform 0.2s ease;
   }
 
   .tilbage-pil:hover {
     text-decoration: underline;
+  }
+
+  .produkt-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .produkt-intro p {
+    margin: 40px;
+    max-width: 45ch;
   }
   .filterknappar button {
     background: none;
     border: none;
     padding: 12px;
     font-size: var(--h4-font-size);
-    cursor: pointer;  transition: transform 0.2s ease;
+    cursor: pointer;
+    transition: transform 0.2s ease;
   }
 
-
-
-.filterknappar button:hover {
-  transform: scale(1.15);
-}
+  .filterknappar button:hover {
+    transform: scale(1.15);
+  }
   .filterknappar button.active {
-               text-decoration: underline;
-               text-underline-offset: 5px;
-             }
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 
   .produktsection {
     display: grid;
@@ -127,7 +152,8 @@ const kategorierData = await kategorierResponse.json();
   }
 
   .infosection img {
-        cursor: pointer;  transition: transform 0.2s ease;
+    cursor: pointer;
+    transition: transform 0.2s ease;
 
     width: 50%;
     position: absolute;
@@ -197,22 +223,39 @@ const kategorierData = await kategorierResponse.json();
   }
 </style>
 <script>
-  // @ts-nocheck
-  /* find alle knapper og alle produktkort */
-  const knapper = document.querySelectorAll(".filterknappar button");
-  const kort = document.querySelectorAll(".produktkort");
+  // // @ts-nocheck
+  // /* find alle knapper og alle produktkort */
+  // const knapper = document.querySelectorAll(".filterknappar button");
+  // const kort = document.querySelectorAll(".produktkort");
+
+  // const rubrik = document.querySelector("#kategori-rubrik");
+  // const beskrivelse = document.querySelector("#kategori-text");
+  // kort.forEach((produkt) => {
+  //   if (valgt === "alle" || (valgt === "bestsellers" && produkt.dataset.bestseller === "true") || produkt.dataset.categoryId === valgt) {
+  //     produkt.style.display = "block";
+  //   } else {
+  //     produkt.style.display = "none";
+  //   }
+  // });
+
+  const knapper = document.querySelectorAll<HTMLButtonElement>(".filterknappar button");
+  const kort = document.querySelectorAll<HTMLButtonElement>(".produktkort");
+
+  const rubrik = document.querySelector<HTMLButtonElement>("#kategori-rubrik");
+  const beskrivelse = document.querySelector<HTMLElement>("#kategori-text");
 
   knapper.forEach((knap) => {
     knap.addEventListener("click", () => {
       knapper.forEach((k) => k.classList.remove("active"));
       knap.classList.add("active");
 
-      /* kategorien på den knap, der blev klikket på */
       const valgt = knap.dataset.filter;
 
-      /* vis kun de kort, der har samme kategori */
+      rubrik.textContent = knap.dataset.h1 ?? "";
+      beskrivelse.textContent = knap.dataset.p ?? "";
+
       kort.forEach((produkt) => {
-        if (valgt === "alle" || produkt.dataset.categoryId === valgt) {
+        if (valgt === "alle" || (valgt === "bestsellers" && produkt.dataset.bestseller === "true") || produkt.dataset.categoryId === valgt) {
           produkt.style.display = "block";
         } else {
           produkt.style.display = "none";
