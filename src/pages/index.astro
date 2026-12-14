@@ -35,7 +35,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     <img class="popover-billede" src={billed1.src} alt="Hænder på en keramikskål" />
   </div>
 
-<img class="hero" src={heroVideo.src} alt="Hænder på en keramikskål" />
+  <video class="hero forsidevideo" src={forsidevideo} autoplay muted loop playsinline></video>
   <section class="forside-intro-sektion">
     <h2>Håndlavet keramik med kærlighed</h2>
     <p>
@@ -100,6 +100,8 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       </a>
     </div>
   </section>
+  <video class="video-bottom" src={bottomvideo} autoplay muted loop playsinline></video>
+
 </Pagelayout>
 <!-- Styling -->
 <style>
@@ -109,6 +111,9 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   }
   /* Redigering af video */
   .forsidevideo {
+    width: 100%;
+  }
+  .video-bottom {
     width: 100%;
   }
 
@@ -384,8 +389,11 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       grid-row: 3 / 4;
     }
     .video-bottom {
-      max-width: 1250;
-    }
+  display: block;
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
   }
 </style>
 
