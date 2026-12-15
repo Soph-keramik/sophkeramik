@@ -28,65 +28,60 @@ const bestsellerID = [9, 1, 28, 4, 7];
 ---
 
 <Pagelayout title="Listview">
-  <main>
-    <section class="produkt-intro">
-      <h1 id="kategori-rubrik">Alle produkter</h1>
-      <p id="kategori-text">Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.</p>
-    </section>
+  <section class="produkt-intro">
+    <h1 id="kategori-rubrik">Alle produkter</h1>
+    <p id="kategori-text">Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.</p>
+  </section>
 
-    <section class="filterknappar">
-      <button class="active" data-filter="alle" data-h1="Alle produkter" data-p="Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.">
-        Alle
-      </button>
-      <button
-        data-filter="bestsellers"
-        data-h1="Bestsellers"
-        data-p="Mine bestsellers fra 2026, dom er tilbage på lager igen.
-Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og unikt."
-      >
-        Bestsellers
-      </button>
-      {kategorierData.map((data) => {
-        return (
-          <button data-filter={data.id} data-h1={data.category_name} data-p={data.category_description}>
-            {" "}
-            {data.category_name}
-          </button>
-        );
-      })}
-    </section>
+  <section class="filterknappar">
+    <button class="active" data-filter="alle" data-h1="Alle produkter" data-p="Her finder du håndlavet keramik fra mit værksted i Dragør. Hver kop, skål og tallerken er unik og skabt langsomt – til at blive brugt og holde af hver dag.">
+      Alle
+    </button>
+    <button
+      data-filter="bestsellers"
+      data-h1="Bestsellers"
+      data-p="Mine bestsellers fra 2026, dom er tilbage på lager igen.
+      Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og unikt."
+    >
+      Bestsellers
+    </button>
+    {kategorierData.map((data) => {
+      return (
+        <button data-filter={data.id} data-h1={data.category_name} data-p={data.category_description}>
+          {" "}
+          {data.category_name}
+        </button>
+      );
+    })}
+  </section>
 
-    <section class="produktsection">
-      {produkterData.map((data) => {
-        return (
-          // <Produktkort img={data.img} namn={data.name} pris={data.price} vores fejl! vi manglede id />
-          <Produktkort id={data.id} img={data.img} img_hover={data.img_hover} namn={data.name} pris={data.price} categoryid={data.category_id} bestseller={bestsellerID.includes(data.id)} />
-        );
-      })}
-    </section>
+  <section class="produktsection">
+    {produkterData.map((data) => {
+      return <Produktkort id={data.id} img={data.img} img_hover={data.img_hover} namn={data.name} pris={data.price} categoryid={data.category_id} bestseller={bestsellerID.includes(data.id)} />;
+    })}
+  </section>
 
-    <section class="infosection">
-      <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
-      <div class="infovenster">
-        <h2>Sådan køber du mit keramik</h2>
-        <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
+  <section class="infosection">
+    <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
+    <div class="infovenster">
+      <h2>Sådan køber du mit keramik</h2>
+      <p class="p-font pinfosection">Alt mit keramik er drejet og håndbygget. Jeg sælger både færdigt keramik og tager imod bestillinger, hvis du har særlige ønsker til form, farve & størrelse.</p>
+    </div>
+    <div class="infohoger">
+      <div class="inforuta">
+        <h4>Bestilling eller spørgsmål:</h4>
+        <p class="p-font">Send en besked eller ring på tlf. 20636824. Beskriv gerne, hvad du ønsker at bestille – både form, farvenuance mm.</p>
       </div>
-      <div class="infohoger">
-        <div class="inforuta">
-          <h4>Bestilling eller spørgsmål:</h4>
-          <p class="p-font">Send en besked eller ring på tlf. 20636824. Beskriv gerne, hvad du ønsker at bestille – både form, farvenuance mm.</p>
-        </div>
-        <div class="inforuta">
-          <h4>Køb af færdigt keramik:</h4>
-          <p class="p-font">Keramik til salg lægges løbende op hjemmesiden. Færdigt keramik kan også ses i værkstedet, som er åbent efter aftale.</p>
-        </div>
-        <div class="inforuta">
-          <h4>Fragt og afhentning:</h4>
-          <p class="p-font">Fragt fra 50 kr. – sendes til pakkeshop. Afhentning i værkstedet i Dragør efter aftale.</p>
-        </div>
+      <div class="inforuta">
+        <h4>Køb af færdigt keramik:</h4>
+        <p class="p-font">Keramik til salg lægges løbende op hjemmesiden. Færdigt keramik kan også ses i værkstedet, som er åbent efter aftale.</p>
       </div>
-    </section>
-  </main>
+      <div class="inforuta">
+        <h4>Fragt og afhentning:</h4>
+        <p class="p-font">Fragt fra 50 kr. – sendes til pakkeshop. Afhentning i værkstedet i Dragør efter aftale.</p>
+      </div>
+    </div>
+  </section>
 </Pagelayout>
 
 <style>
@@ -116,6 +111,7 @@ Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og un
     margin: 40px;
     max-width: 45ch;
   }
+
   .filterknappar button {
     background: none;
     border: none;
@@ -127,10 +123,12 @@ Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og un
 
   .filterknappar button:hover {
     transform: scale(1.15);
+    color: var(--morkhindbaerrod500);
   }
   .filterknappar button.active {
     text-decoration: underline;
     text-underline-offset: 5px;
+    color: var(--morkhindbaerrod500);
   }
 
   .produktsection {
@@ -152,13 +150,11 @@ Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og un
   }
 
   .infosection img {
-    cursor: pointer;
-    transition: transform 0.2s ease;
-
-    width: 50%;
+    right: 0;
+    width: 40%;
     position: absolute;
-    right: -80px;
-    top: -37px;
+    right: 0;
+    top: -20px;
   }
 
   .infosection h2 {
@@ -204,8 +200,8 @@ Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og un
     .infosection img {
       width: 28%;
       position: absolute;
-      right: -170px;
-      top: -90px;
+      /* right: -170px; */
+      top: -60px;
     }
 
     .infohoger {
@@ -223,21 +219,6 @@ Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og un
   }
 </style>
 <script>
-  // // @ts-nocheck
-  // /* find alle knapper og alle produktkort */
-  // const knapper = document.querySelectorAll(".filterknappar button");
-  // const kort = document.querySelectorAll(".produktkort");
-
-  // const rubrik = document.querySelector("#kategori-rubrik");
-  // const beskrivelse = document.querySelector("#kategori-text");
-  // kort.forEach((produkt) => {
-  //   if (valgt === "alle" || (valgt === "bestsellers" && produkt.dataset.bestseller === "true") || produkt.dataset.categoryId === valgt) {
-  //     produkt.style.display = "block";
-  //   } else {
-  //     produkt.style.display = "none";
-  //   }
-  // });
-
   const knapper = document.querySelectorAll<HTMLButtonElement>(".filterknappar button");
   const kort = document.querySelectorAll<HTMLButtonElement>(".produktkort");
 
@@ -263,4 +244,10 @@ Selvfølgelig er de ikke 100% identiske med de gamle, da alt er håndlavet og un
       });
     });
   });
+
+  const kategori = new URLSearchParams(window.location.search).get("kategori");
+
+  const kategoriKnap = Array.from(knapper).find((knap) => knap.dataset.h1?.toLowerCase() === kategori?.toLowerCase());
+
+  kategoriKnap?.click();
 </script>

@@ -83,6 +83,7 @@ select,
   --espresso700: #675644;
   --espresso950: #2b221d;
 
+  --morkhindbaerrod500: #cd679b;
   --morkhindbaerrod800: #8f355b;
   --morkhindbaerrod900: #6e2d48;
 
@@ -140,7 +141,7 @@ h3 {
 }
 
 h4 {
-  font-family: "Caveat", cursive;
+  font-family: "DM Sans", sans-serif;
   font-size: var(--h4-font-size);
   font-weight: normal;
   font-style: normal;
@@ -182,7 +183,7 @@ p {
   align-items: center;
   padding: 0.8rem 1.5rem;
   color: var(--sort100);
-  border: 3px solid var(--stovetbla800);
+  border: 3px solid var(--utbrandtsierra800);
   background-color: var(--varmelfenbenshvid50);
   text-decoration: none;
 }
@@ -201,8 +202,9 @@ p {
 }
 
 .købprodukt-knap:hover {
-  background-color: var(--stovetbla800);
+  background-color: var(--utbrandtsierra800);
   color: var(--varmelfenbenshvid50);
+  cursor: pointer;
 }
 
 .se-produkt-knap:hover {
@@ -240,7 +242,7 @@ p {
   }
 
   h4 {
-    font-family: "Caveat", cursive;
+    font-family: "DM Sans", sans-serif;
     font-size: var(--h4-desktop-font-size);
     font-weight: normal;
     font-style: normal;

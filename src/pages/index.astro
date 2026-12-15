@@ -47,7 +47,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     <div class="soph-container">
       <h2>Hvad er Soph Keramik?</h2>
       <p>Med inspiration fra kystens bløde former og øje for den lille hverdagsluksus skaber jeg unikt, farverig brugskeramik med synlige spor fra hænderne. Hvert enkelt værk er bundet sammen af kærlighed og omhu – symboliseret ved sløjfen, der danner prikken over i’et i den håndlavede proces.</p>
-      <a href="/src/pages/om_soph_keramik.astro" class="læsmere-knap">
+      <a href="/om_sophkeramik" class="læsmere-knap">
         Læs mere
       </a>
     </div>
@@ -55,19 +55,19 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   <section class="swipe-container">
     <div>
       <img src={billed2.src} alt="Tallerkener" width="260" height="350" />
-      <a href="http://" class="se-produkt-knap">
+      <a href="/listview?kategori=Tallerkner" class="se-produkt-knap">
         Se produkter
       </a>
     </div>
     <div>
       <img src={billed3.src} alt="kopper og kurs" width="260" height="350" />
-      <a href="http://" class="se-produkt-knap">
+      <a href="/listview?kategori=Kopper" class="se-produkt-knap">
         Se produkter
       </a>
     </div>
     <div>
       <img src={billed4.src} alt="Skåle" width="260" height="350" />
-      <a href="http://" class="se-produkt-knap">
+      <a href="/listview?kategori=Skåle" class="se-produkt-knap">
         Se produkter
       </a>
     </div>
@@ -76,7 +76,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     <div class="bestseller-text-container">
       <h2>Bestsellers</h2>
       <p>Hop ind og se mine bestsellers!</p>
-      <a href="/src/pages/bestseller.astro" class="se-produkt-knap">
+      <a href="/listview?kategori=Bestsellers" class="se-produkt-knap">
         Se produkter
       </a>
     </div>
@@ -99,8 +99,9 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       </a>
     </div>
   </section>
-  <video class="video-bottom" src={bottomvideo} autoplay muted loop playsinline></video>
+  <video class="video-bottom" src={bottomvideo} autoplay muted playsinline loop></video>
 </Pagelayout>
+
 <!-- Styling -->
 <style>
   /* Generelt */
@@ -397,13 +398,13 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const popover = document.querySelector<HTMLDivElement>("#medlem-popover");
+    const harVisats = localStorage.getItem("medlem-popover-visad");
 
-    if (popover) {
+    if (popover && !harVisats) {
       setTimeout(() => {
         popover.showPopover();
-      }, 1500);
-      // gør af at popoveren først vises efter 1,5 sekunder
-      // det sker kun hvis browseren finder popoveren, ellers sker der ikke noget
+        localStorage.setItem("medlem-popover-visad", "true");
+      }, 4000);
     }
   });
 </script>

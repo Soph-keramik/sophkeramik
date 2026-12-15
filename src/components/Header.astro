@@ -29,8 +29,16 @@ import kurv from "../assets/svg-filer/kurv.svg";
 
     <!-- Selve menuen -->
     <ul class="menu">
-      <li><a href="/om_sophkeramik">MØD SOPH.KERAMIK</a></li>
-      <li><a href="/listview">PRODUKTER</a></li>
+      <li>
+        <a href="/om_sophkeramik" class={Astro.url.pathname === "/om_sophkeramik" ? "active" : ""}>
+          MØD SOPH.KERAMIK
+        </a>
+      </li>
+      <li>
+        <a href="/listview" class={Astro.url.pathname === "/listview" ? "active" : ""}>
+          PRODUKTER
+        </a>
+      </li>
     </ul>
   </nav>
 </header>
@@ -137,6 +145,16 @@ import kurv from "../assets/svg-filer/kurv.svg";
     transform: translateY(-8px) rotate(-45deg);
   }
 
+  .menu a:hover {
+    transform: scale(1.15);
+    color: var(--morkhindbaerrod500);
+  }
+  .menu a.active {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    color: var(--morkhindbaerrod500);
+  }
+
   /* ===== DESKTOP ===== */
   @media (min-width: 768px) {
     .topbanner {
@@ -151,7 +169,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
     /*BURGERMENU*/
     .burger {
       display: none;
-    
     }
 
     nav {
@@ -202,7 +219,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
 <!-- /*BURGERMENU*/ -->
 <!-- Burger menuen og dets javascript er blevet tage fra tideligere opagver -->
 <script>
-
   const burger = document.querySelector(".burger");
   const nav = document.querySelector("nav");
 

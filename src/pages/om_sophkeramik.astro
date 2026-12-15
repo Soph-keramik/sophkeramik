@@ -11,187 +11,177 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
 ---
 
 <Pagelayout title="Om Soph.keramik">
+  <section class="sophintro">
+    <section>
+      <h1>Soph.keramik</h1>
 
-    <section class="sophintro">
-<section>
-    <h1>Soph.keramik</h1>
+      <Image src={potræt} alt="Soph.keramik" class="portraet" />
 
-    <Image src={potræt} alt="Soph.keramik" class="portraet" />
-
-    <div class="svgfiler">
+      <div class="svgfiler">
         <Image src={navn} alt="Sophia Palm" class="navn-svg" />
         <Image src={sloejfe} alt="Sløjfe" class="sloejfe" />
-    </div>
-</section>
+      </div>
+    </section>
 
-<section class="minhistorie">
-    
-    <h2>Min historie</h2>
+    <section class="minhistorie">
+      <h2>Min historie</h2>
 
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
+      <p>Hej, jeg hedder Sophia, og jeg står bag mit lille keramikunivers på Amager. Jeg skaber håndlavet keramik med fokus på organiske former, farverige glasurer og inspiration fra hverdagen og kystens natur.</p>
 
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
-</section></section>
+      <p>Min kreative proces er intuitiv og eksperimenterende, og jeg elsker, når hvert værk får sit eget unikke og lidt uperfekte udtryk. For mig handler keramik om at skabe små, personlige ting til hverdagen – lavet med kærlighed, omhu og plads til det uperfekte.</p>
+    </section>
+  </section>
 
-<section id="workshops">
+  <section id="workshops">
     <div>
-    <h2>Workshops</h2>
-    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Atque iusto magni repellat ex, eaque accusantium corporis a asperiores. Magni iure provident velit nobis eveniet sunt quo deleniti tempore quas in.Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nulla illo nisi libero eveniet molestiae quas odit porro, architecto nesciunt voluptatem enim nam totam in dolorem, maxime cupiditate sunt molestias. Omnis!LoremLorem ipsum dolor sit amet consectetur adipisicing elit. Nobis animi a, accusantium aperiam facilis quasi eaque. Aut ad repellat optio tempora vero magnam aliquam nulla similique dolor perspiciatis, explicabo deleniti.</p>
-</div>
-<div>
-    <Image src={workshop} alt="Soph.keramik workshop" class="workshop-billede" /></div>
-</section>
+      <h2>Workshops</h2>
+      <p>Kom med til en hyggelig og kreativ stund i værkstedet, hvor du kan prøve kræfter med keramik og udforske lerets mange muligheder. Mine workshops er for alle, uanset erfaring, og handler om at fordybe sig, eksperimentere og skabe noget personligt med hænderne.</p>
+    </div>
+    <div>
+      <Image src={workshop} alt="Soph.keramik workshop" class="workshop-billede" />
+    </div>
+  </section>
 
-<section>
+  <section>
     <Image src={fotobanner} alt="Fotobanner af Sophkeramiks værker" class="fotobanner" />
-</section>
-
+  </section>
 </Pagelayout>
 
 <style>
-
-/* Overskrift */
-h1 {
+  /* Overskrift */
+  h1 {
     text-align: center;
     margin-block: 2rem;
-    font-size: 5rem;
-}
+  }
 
-
-/* Portræt */
-.portraet {
+  /* Portræt */
+  .portraet {
     width: 70%;
     margin-inline: auto;
     display: block;
     height: auto;
-}
+  }
 
-/* SVG-filer */
-.svgfiler {
+  /* SVG-filer */
+  .svgfiler {
     display: grid;
     grid-template-columns: 1fr 1fr;
-}
+  }
 
-.navn-svg {
+  .navn-svg {
     width: 60%;
     margin-left: 2%;
-   
-}
+  }
 
-.sloejfe {
+  .sloejfe {
     width: 90%;
     margin-left: 10%;
-   
-}
-/* Min historie */
-.minhistorie {
+  }
+  /* Min historie */
+  .minhistorie {
     background-color: var(--utbrandtsierra200);
     padding: 4rem;
     margin-top: 0;
-}
+  }
 
-.minhistorie h2 {
+  .minhistorie h2 {
     margin-bottom: 2rem;
     text-align: center;
-}
+  }
 
-.minhistorie p {
+  .minhistorie p {
     margin-inline: auto;
-}
+    margin-top: 10px;
+  }
 
-/* Workshops */
-#workshops {
+  /* Workshops */
+  #workshops {
     background-color: var(--varmelfenbenshvid50);
     padding: 4rem;
-}
+  }
 
-#workshops h2 {
+  #workshops h2 {
     margin-block: 1rem;
     text-align: center;
-}
+  }
 
-#workshops img {
+  #workshops img {
     width: 70%;
     margin-inline: auto;
     height: auto;
     margin-block: 2rem;
-}
+  }
 
-#workshops p {
+  #workshops p {
     margin-inline: auto;
+  }
 
-}
-
-/* Fotobanner */
-.fotobanner {
+  /* Fotobanner */
+  .fotobanner {
     margin: 0;
     width: 100%;
     display: block;
     border-block: 2px solid var(--espresso950);
-}
+  }
 
-/* DESKTOP */
-@media (min-width: 768px) {
-
-
-
-    .sophintro{display: grid;
-    grid-template-columns: 1fr 1fr;
-    background-color: var(--utbrandtsierra200);margin-top: 9rem;
-}
+  /* DESKTOP */
+  @media (min-width: 768px) {
+    .sophintro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--utbrandtsierra200);
+      margin-top: 9rem;
+    }
     /* Portræt */
     .portraet {
-        width: 60%;
-        margin-inline: auto;
-        display: block;
-        height: auto;
+      width: 60%;
+      margin-inline: auto;
+      display: block;
+      height: auto;
     }
 
     /* SVG-filer */
     .svgfiler {
-        grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
     }
 
     .navn-svg {
-        width: 40%;
-        margin-left: 20%;
-      
+      width: 40%;
+      margin-left: 20%;
     }
 
     .sloejfe {
-    width: 20%;
-    margin-right: 20%;
-
+      width: 20%;
+      margin-right: 20%;
     }
 
     /* Min historie */
     .minhistorie {
-        margin-block: auto;
+      margin-block: auto;
     }
-/* Workshops */
-#workshops {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    margin-block: 5rem 7rem;
-}
+    /* Workshops */
+    #workshops {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-block: 5rem 7rem;
+    }
 
-#workshops h2 {
-    margin: 0;
-    text-align: left;
-}
+    #workshops h2 {
+      margin: 0;
+      text-align: left;
+    }
 
-#workshops p {
-    margin: 0;
-}
+    #workshops p {
+      margin: 0;
+    }
 
-#workshops img {
-    width: 50%;
-    height: auto;
-    margin: 0;
-    justify-self: center;
-}
-}
-
+    #workshops img {
+      width: 50%;
+      height: auto;
+      margin: 0;
+      justify-self: center;
+    }
+  }
 </style>

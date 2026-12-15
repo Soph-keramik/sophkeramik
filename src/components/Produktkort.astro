@@ -11,7 +11,7 @@ const { id, img, img_hover, namn, pris, categoryid, bestseller } = Astro.props;
     <img src={img} alt={namn} />
     {img_hover && <img class="hover" src={img_hover} alt="" />}
   </a>
-  <h3>{namn}</h3>
+  <h4>{namn}</h4>
   <p class="p-font">{pris}</p>
 </article>
 
@@ -48,11 +48,11 @@ const { id, img, img_hover, namn, pris, categoryid, bestseller } = Astro.props;
   .produktkort:hover .hover {
     opacity: 1;
   }
-  .produktkort h3 {
+  .produktkort h4 {
     margin-left: 8%;
     margin-bottom: 2px;
   }
-  .produktkort:hover h3 {
+  .produktkort:hover h4 {
     text-decoration: underline;
   }
   .produktkort p {
@@ -67,7 +67,7 @@ const { id, img, img_hover, namn, pris, categoryid, bestseller } = Astro.props;
       width: 70%;
     }
 
-    .produktkort h3,
+    .produktkort h4,
     .produktkort p {
       margin-left: 16px;
     }
