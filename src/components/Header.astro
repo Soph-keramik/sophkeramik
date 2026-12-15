@@ -13,7 +13,8 @@ import kurv from "../assets/svg-filer/kurv.svg";
     <p class="kun-desktop">Sendes til pakkeshop</p>
   </div>
 
-  <nav>
+  <!-- nav med class för video (gradient) . Den kikar på vilken sida man är på och om det är försida läggs nav-video class till -->
+  <nav class:list={["nav", Astro.url.pathname === "/" && "nav-video"]}>
     <a href="/">
       <Image src={logo} alt="Soph Keramik logo" class="logo" />
     </a>
@@ -171,9 +172,15 @@ import kurv from "../assets/svg-filer/kurv.svg";
       display: none;
     }
 
-    nav {
+    nav-video {
       position: relative;
       padding: 1.75rem 2.75rem 12rem;
+    }
+
+    nav {
+      position: relative;
+      padding: 1.75rem 2.75rem;
+    }
     }
 
     nav > a {
