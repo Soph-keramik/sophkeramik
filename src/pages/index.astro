@@ -28,9 +28,10 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     <button class="luk-knap" type="button" popovertarget="medlem-popover" popovertargetaction="hide">
       Luk
     </button>
-    <h2>Bliv en del af mit univers</h2>
+    <h2>Soph keramik</h2>
+    <h4>Bliv en del af mit univers</h4>
     <p>Tilmeld dig mit nyhedsbrev og få de seneste nyheder om nye drops, samt 10% på første køb.</p>
-    <button class="tilmeld-knap">Tilmeld dig her....</button>
+    <button class="tilmeld-knap">Skriv din mail her...</button>
     <img class="popover-billede" src={billed1.src} alt="Hænder på en keramikskål" />
   </div>
 
@@ -74,8 +75,14 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   </section>
   <section class="bestseller-sektion">
     <div class="bestseller-text-container">
-      <h2>Bestsellers</h2>
-      <p>Hop ind og se mine bestsellers!</p>
+      <h2>Hop ind og se mine bestsellers!</h2>
+        <ul>
+          <li>Her er jeres favoritter</li>
+           <li>Gå på opdagelse og find dine egne favoritter</li>
+            <li>Egnet til opvaskeren og microbølgeoven</li>
+        </ul>
+        
+        
       <a href="/listview?kategori=Bestsellers" class="se-produkt-knap">
         Se produkter
       </a>
@@ -130,23 +137,26 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   /* Styling af popover */
   #medlem-popover {
     background-color: var(--varmelfenbenshvid50);
-    line-height: 2;
+  }
+  #medlem-popover p {
+    line-height: 1.5;
   }
   .popover-billede {
     padding-top: 1.5rem;
   }
   /* Layout af popover - taget fra kodning tema 4 */
   [popover] {
+    position: fixed;
+    inset: 26rem 1rem 0 auto;
     padding: 1rem;
-    margin: auto;
-    max-height: 80vh;
-    max-width: 80vw;
+    max-height: 50vh;
+    max-width: 60vw;
     /* ^ begrænser størrelsen af popoveren i højde og bredde */
     width: 40ch;
     border-radius: 15px;
     line-height: 2rem;
   }
-
+  /* Styling af lunk knap */
   [popover] .luk-knap {
     position: sticky;
     top: 0;
@@ -154,19 +164,20 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     background-color: var(--utbrandtsierra800);
     color: var(--varmelfenbenshvid50);
     border-radius: 5px;
-    shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    /* ^0, 0, 0 er sort (RGB).0.25 er 25 % opacitet */
-    /* Skyggen falder 4px nedad og sløres 4px ud, men er lige under knappen */
-    padding: 0.5rem 1rem;
+    padding: 0.4rem 0.5rem;
     cursor: pointer;
   }
-
+  [popover] .luk-knap:hover {
+    background-color: var(--varmelfenbenshvid50);
+    color: var(--utbrandtsierra800);
+    border: solid 2px var(--utbrandtsierra800);
+  }
   :popover-open {
     display: grid;
   }
 
   ::backdrop {
-    backdrop-filter: blur(15px);
+    backdrop-filter: blur(1.5px);
   }
   /**** MOBILE ******/
   .hero {
@@ -244,6 +255,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     margin-block: 4rem;
     line-height: 5rem;
   }
+  /* Billeder galleri under instagram sektionen */
   .billed-container {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -293,20 +305,29 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     .hero {
       margin-top: -8rem;
     }
+
+    /* Styling af popover */
     [popover] {
       max-height: 150vh;
       max-width: 100vw;
-      width: 60ch;
+      position: fixed;
+      inset: 13rem 1rem 0 auto;
     }
+    [popover] .luk-knap {
+      padding: 0.5rem 1rem;
+    }
+    /* Styling af første video */
     .forsidevideo {
       height: 100vh;
       display: block;
       object-fit: cover;
     }
+    /* Hvad er soph keramik sektionen */
     .soph-sektion {
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
+    /* Swipe sektion */
     .swipe-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -332,7 +353,12 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       /* ^teksten ruller langs ned med billedet, når man scroller */
       top: 100px;
       /* ^Gør teksten ruller og sticky virker*/
+      padding-inline: 4rem;
+      line-height: 3rem;
     }
+    .bestseller-sektion img{
+      width:90%;
+    }: ;
     /***** Instagram-sektion ******/
     .instagram-sektion {
       display: grid;
@@ -386,6 +412,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       grid-column: 4 / 5;
       grid-row: 3 / 4;
     }
+    /* Styling af sidste video */
     .video-bottom {
       display: block;
       width: 100vw;
@@ -398,13 +425,11 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const popover = document.querySelector<HTMLDivElement>("#medlem-popover");
-    const harVisats = localStorage.getItem("medlem-popover-visad");
 
-    if (popover && !harVisats) {
+    if (popover) {
       setTimeout(() => {
         popover.showPopover();
-        localStorage.setItem("medlem-popover-visad", "true");
-      }, 4000);
+      }, 3000);
     }
   });
 </script>
