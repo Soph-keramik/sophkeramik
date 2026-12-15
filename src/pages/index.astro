@@ -172,6 +172,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   .hero {
     margin-top: -3rem;
   }
+
   .forside-intro-sektion {
     text-align: center;
     margin-block: 6rem;
@@ -291,7 +292,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   /**** DESKTOP ******/
   @media (min-width: 768px) {
     .hero {
-      margin-top: -8rem;
+      margin-top: -3rem;
     }
     [popover] {
       max-height: 150vh;
@@ -299,9 +300,11 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       width: 60ch;
     }
     .forsidevideo {
-      height: 100vh;
       display: block;
-      object-fit: cover;
+      width: 100%;
+      height: auto;
+      padding-top: 0;
+      object-fit: contain;
     }
     .soph-sektion {
       display: grid;
@@ -400,11 +403,12 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     const popover = document.querySelector<HTMLDivElement>("#medlem-popover");
     const harVisats = localStorage.getItem("medlem-popover-visad");
 
-    if (popover && !harVisats) {
+    if (popover) {
       setTimeout(() => {
         popover.showPopover();
-        localStorage.setItem("medlem-popover-visad", "true");
       }, 4000);
+      // gør af at popoveren først vises efter 1,5 sekunder
+      // det sker kun hvis browseren finder popoveren, ellers sker der ikke noget
     }
   });
 </script>
