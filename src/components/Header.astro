@@ -8,9 +8,9 @@ import kurv from "../assets/svg-filer/kurv.svg";
 <!-- pt tager fra tideligere opgaver (tema 9) -->
 <header>
   <div class="topbanner">
-    <p>Levering til 50 kr.</p>
-    <p class="kun-desktop">Håndværk til rimelige priser</p>
-    <p class="kun-desktop">Sendes til pakkeshop</p>
+    <p>Fragt fra 50 kr</p>
+    <p class="kun-desktop">Håndlavet keramik</p>
+    <p class="kun-desktop">Gratis afhentning</p>
   </div>
 
   <!-- nav med class för video (gradient) . Den kikar på vilken sida man är på och om det är försida läggs nav-video class till -->
@@ -55,8 +55,8 @@ import kurv from "../assets/svg-filer/kurv.svg";
   .topbanner {
     display: flex;
     justify-content: center;
-    color: var(--varmelfenbenshvid50);
-    background-color: var(--utbrandtsierra800);
+    color: var(--sort100);
+    background-color: var(--stovetbla300);
     padding: 0.5rem 1rem;
   }
 
@@ -70,10 +70,9 @@ import kurv from "../assets/svg-filer/kurv.svg";
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1rem 6rem;
-
+    padding: 1rem 1rem 3rem;
     /* ikke den gradient vi har i generelt, da jeg har gjort den transperant så den kan gå over ivdeoen */
-    background: linear-gradient(to bottom, var(--stovetbla400), transparent);
+    background: linear-gradient(to bottom, var(--stovetbla200) 0%, var(--stovetbla200) 63%, transparent 100%);
   }
 
   nav > a {
@@ -98,6 +97,7 @@ import kurv from "../assets/svg-filer/kurv.svg";
     flex-direction: column;
     gap: 1rem;
     padding-top: 1rem;
+    font-weight: bold;
   }
 
   nav.active .menu {
@@ -107,10 +107,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
   .menu a {
     color: black;
     text-decoration: none;
-  }
-
-  .menu a:hover {
-    text-decoration: underline;
   }
 
   /****** BURGERMENU */
@@ -172,15 +168,11 @@ import kurv from "../assets/svg-filer/kurv.svg";
       display: none;
     }
 
-    nav-video {
-      position: relative;
-      padding: 1.75rem 2.75rem 12rem;
-    }
-
     nav {
       position: relative;
-      padding: 1.75rem 2.75rem;
-    }
+      padding-bottom: 80px;
+      background: linear-gradient(to bottom, var(--stovetbla200) 0%, var(--stovetbla200) 73%, transparent 100%);
+      padding: 3.5rem;
     }
 
     nav > a {
@@ -188,10 +180,11 @@ import kurv from "../assets/svg-filer/kurv.svg";
       top: 1.75rem;
       left: 50%;
       transform: translateX(-50%);
+      padding: 1rem;
     }
 
     .logo {
-      width: 80px;
+      width: 100px;
     }
 
     .kurv {
@@ -207,7 +200,7 @@ import kurv from "../assets/svg-filer/kurv.svg";
       flex-direction: row;
       justify-content: center;
       align-items: center;
-      gap: 19rem;
+      gap: 12rem;
       height: 80px;
       padding-top: 0;
       /* ^punkterne i menuen er på en lige række */

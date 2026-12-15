@@ -183,6 +183,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   .hero {
     margin-top: -3rem;
   }
+
   .forside-intro-sektion {
     text-align: center;
     margin-block: 6rem;
@@ -303,7 +304,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   /**** DESKTOP ******/
   @media (min-width: 768px) {
     .hero {
-      margin-top: -8rem;
+      margin-top: -3rem;
     }
 
     /* Styling af popover */
@@ -318,9 +319,11 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     }
     /* Styling af første video */
     .forsidevideo {
-      height: 100vh;
       display: block;
-      object-fit: cover;
+      width: 100%;
+      height: auto;
+      padding-top: 0;
+      object-fit: contain;
     }
     /* Hvad er soph keramik sektionen */
     .soph-sektion {
@@ -429,7 +432,9 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     if (popover) {
       setTimeout(() => {
         popover.showPopover();
-      }, 3000);
+      }, 4000);
+      // gør af at popoveren først vises efter 1,5 sekunder
+      // det sker kun hvis browseren finder popoveren, ellers sker der ikke noget
     }
   });
 </script>
