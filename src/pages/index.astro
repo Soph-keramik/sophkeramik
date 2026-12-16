@@ -31,7 +31,10 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     <h2>Soph keramik</h2>
     <h4>Bliv en del af mit univers</h4>
     <p>Tilmeld dig mit nyhedsbrev og få de seneste nyheder om nye drops, samt 10% på første køb.</p>
-    <button class="tilmeld-knap">Skriv din mail her...</button>
+    <form>
+      <input type="email" placeholder="Indtast din e-mail" required />
+      <button type="submit">Skriv din mail her...</button>
+    </form>
     <img class="popover-billede" src={billed1.src} alt="Hænder på en keramikskål" />
   </div>
 
@@ -39,8 +42,8 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   <section class="forside-intro-sektion">
     <h2>Håndlavet keramik med kærlighed</h2>
     <p>
-      Keramik med omhu og kærlighed.
-      <br /> Alt keramikken er lavet med passion og alt er unik!.
+      Unikt keramik lavet med omhu og kærlighed.
+      <br /> Alt keramikken er lavet med passion og du får ikke et produkt, som er ens til andres!
     </p>
   </section>
   <section class="soph-sektion">
@@ -437,10 +440,11 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const popover = document.querySelector<HTMLDivElement>("#medlem-popover");
-
-    if (popover) {
+    const alleredeVist = localStorage.getItem("medlemPopoverVist");
+    if (popover && !alleredeVist) {
       setTimeout(() => {
         popover.showPopover();
+        localStorage.setItem("medlemPopoverVist", "true");
       }, 4000);
       // gør af at popoveren først vises efter 1,5 sekunder
       // det sker kun hvis browseren finder popoveren, ellers sker der ikke noget
