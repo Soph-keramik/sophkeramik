@@ -26,14 +26,14 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
     <section class="minhistorie">
       <h2>Min historie</h2>
 
-      <p>Hej, jeg hedder Sophia, og jeg står bag mit lille keramikunivers på Amager. Jeg skaber håndlavet keramik med fokus på organiske former, farverige glasurer og inspiration fra hverdagen og kystens natur.</p>
+      <p>"Hej, jeg hedder Sophia, og jeg står bag mit lille keramikunivers på Amager. Jeg skaber håndlavet keramik med fokus på organiske former, farverige glasurer og inspiration fra hverdagen og kystens natur.</p>
 
-      <p>Min kreative proces er intuitiv og eksperimenterende, og jeg elsker, når hvert værk får sit eget unikke og lidt uperfekte udtryk. For mig handler keramik om at skabe små, personlige ting til hverdagen – lavet med kærlighed, omhu og plads til det uperfekte.</p>
+      <p>Min kreative proces er intuitiv og eksperimenterende, og jeg elsker, når hvert værk får sit eget unikke og lidt uperfekte udtryk. For mig handler keramik om at skabe små, personlige ting til hverdagen – lavet med kærlighed, omhu og plads til det uperfekte."</p>
     </section>
   </section>
 
   <section id="workshops">
-    <div>
+    <div class="workshop-text-container">
       <h2>Workshops</h2>
       <p>Kom med til en hyggelig og kreativ stund i værkstedet, hvor du kan prøve kræfter med keramik og udforske lerets mange muligheder. Mine workshops er for alle, uanset erfaring, og handler om at fordybe sig, eksperimentere og skabe noget personligt med hænderne.</p>
     </div>
@@ -92,6 +92,7 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
   .minhistorie p {
     margin-inline: auto;
     margin-top: 10px;
+    font-style: italic;
   }
 
   /* Workshops */
@@ -104,16 +105,14 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
     margin-block: 1rem;
     text-align: center;
   }
-
+  #workshops p {
+    margin-inline: auto;
+  }
   #workshops img {
     width: 70%;
     margin-inline: auto;
     height: auto;
     margin-block: 2rem;
-  }
-
-  #workshops p {
-    margin-inline: auto;
   }
 
   /* Fotobanner */
@@ -130,7 +129,6 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
       display: grid;
       grid-template-columns: 1fr 1fr;
       background-color: var(--utbrandtsierra200);
-      margin-top: 9rem;
       padding-inline: 2rem;
     }
     /* Portræt */
@@ -157,7 +155,8 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
 
     /* Min historie */
     .minhistorie {
-      margin-block: auto;
+      align-self: start;
+      margin-top: 10rem;
     }
     /* Workshops */
     #workshops {
@@ -165,6 +164,16 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
       grid-template-columns: 1fr 1fr;
       align-items: center;
       margin-block: 5rem 7rem;
+      padding-inline: 9rem;
+      align-items: flex-start;
+    }
+    .workshop-text-container {
+      position: sticky;
+      top: 100px;
+    }
+    #workshops h2,
+    #workshops p {
+      position: static;
     }
 
     #workshops h2 {
@@ -174,10 +183,11 @@ import fotobanner from "../assets/omsophkeramik/fotobanner.webp";
 
     #workshops p {
       margin: 0;
+      max-width: 45ch;
     }
 
     #workshops img {
-      width: 50%;
+      width: 100%;
       height: auto;
       margin: 0;
       justify-self: center;
