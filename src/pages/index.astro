@@ -33,7 +33,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     <p>Tilmeld dig mit nyhedsbrev og få de seneste nyheder om nye drops, samt 10% på første køb.</p>
     <form>
       <input type="email" placeholder="Indtast din e-mail" required />
-      <button type="submit">Skriv din mail her...</button>
+      <button type="submit">Tilmeld</button>
     </form>
     <img class="popover-billede" src={billed1.src} alt="Hænder på en keramikskål" />
   </div>
@@ -109,7 +109,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   </section>
   <video class="video-bottom" src={bottomvideo} autoplay muted playsinline loop></video>
 </Pagelayout>
-
 <!-- Styling -->
 <style>
   /* Generelt */
@@ -179,6 +178,12 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
 
   ::backdrop {
     backdrop-filter: blur(1.5px);
+  }
+
+  #medlem-popover form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
 
   /**** MOBILE ******/
@@ -436,7 +441,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     }
   }
 </style>
-
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const popover = document.querySelector<HTMLDivElement>("#medlem-popover");
