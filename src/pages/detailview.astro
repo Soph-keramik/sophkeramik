@@ -1,12 +1,10 @@
 ---
-/* import css og layout */
 import "../styles/global.css";
 import Pagelayout from "../layout/pagelayout.astro";
 import Card from "../components/Produktkort.astro";
 import { Image } from "astro:assets";
 import sloejfe from "../assets/svg-filer/sloejfe.svg";
 
-/* supabase */
 const apiurl = "https://bdqyjjrkbzasjnlhqtrq.supabase.co/rest/v1/";
 const key = "sb_publishable_ojVBcQTizHL9ABZMZ0KBtw_fULFg-IT";
 const options = {
@@ -21,7 +19,6 @@ const produkter = await produktResponse.json();
 
 const data = produkter[0];
 
-/* hent fire værker - scriptet fjerner et af dem, så der er tre tilbage */
 const andreVaerker = produkter.slice(0, 4);
 ---
 
@@ -84,30 +81,6 @@ const andreVaerker = produkter.slice(0, 4);
   </main>
 </Pagelayout>
 <script>
-  // SKAL SLETTES BARE NOTE IMENS JEG STADIG HAR DET KLART ashah
-  // Jeg fandt ud af, at siden altid viste det første produkt, uanset hvad vi klikkede på.
-  // Det var, fordi vi kun havde const data = produkter[0] i toppen,
-  // og [0] betyder "det første i listen".
-  //
-  //
-  //
-  // så jeg ændrede i listview og gjorde så  produktets id blev sendt med til kortet med d={data.id}
-  //
-  //  I Produktkort ændrede jeg linket, så id'et kommer med i adressen:
-  //      href={`/detailview?id=${id}`}
-  //    Før gik det til /detailview/3, og den side har vi ikke.
-  //
-  // Her i detailview lavede jeg scriptet herunder.
-  //    Det læser id'et i adressen, finder produktet med samme id
-  //    og skriver det hen over det første produkt.
-  //
-  // jeg rettede også "Andre værker", så den ikke viser
-  //    det produkt, man allerede er inde på.
-  //
-  // Jeg har ladet produkter[0] blive i toppen med vilje.
-  // Siden skal have et produkt at starte med, indtil scriptet er klar.
-  // Så slet den ikke, for så går siden i stykker!
-  //
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
 
@@ -142,7 +115,6 @@ const andreVaerker = produkter.slice(0, 4);
     document.querySelector(".storbillede").src = produkt.img;
     document.querySelector(".produkt-billede .hover").src = produkt.img_hover;
 
-    /* fjern det viste produkt fra "Andre værker" */
     const sammeKort = document.querySelector(`.vaerker-scroll a[href="/detailview?id=${id}"]`);
 
     if (sammeKort) {
@@ -312,8 +284,6 @@ const andreVaerker = produkter.slice(0, 4);
       padding: 20px;
     }
 
-    /* TILBAGE KNAP */
-
     .tilbage-pil {
       display: inline-block;
       margin: 1.5rem 1rem;
@@ -328,7 +298,6 @@ const andreVaerker = produkter.slice(0, 4);
     p {
       max-width: 55ch;
     }
-    /* PRODUKTBILLEDER */
 
     .produktbilleder {
       display: flex;
@@ -336,12 +305,12 @@ const andreVaerker = produkter.slice(0, 4);
       gap: 1rem;
       width: 100%;
       max-width: 550px;
-      margin-left: 15%; /* skubber billederne mod midten */
+      margin-left: 15%;
       margin-bottom: 1rem;
     }
     .aflangt-ramme {
       position: relative;
-      flex: 0 0 25%; /* bredden på det smalle billede */
+      flex: 0 0 25%;
       overflow: hidden;
     }
 

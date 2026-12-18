@@ -13,7 +13,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
     <p class="kun-desktop">Gratis afhentning</p>
   </div>
 
-  <!-- nav med class för video (gradient) . Den kikar på vilken sida man är på och om det är försida läggs nav-video class till -->
   <nav class:list={["nav", Astro.url.pathname === "/" && "nav-video"]}>
     <a href="/">
       <Image src={logo} alt="Soph Keramik logo" class="logo" />
@@ -21,14 +20,12 @@ import kurv from "../assets/svg-filer/kurv.svg";
 
     <Image src={kurv} alt="Indkøbskurv" class="kurv" />
 
-    <!-- Burger-knappen. De tre span'er bliver til de tre streger -->
     <button class="burger" aria-label="Åbn menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
 
-    <!-- Selve menuen -->
     <ul class="menu">
       <li>
         <a href="/om_sophkeramik" class={Astro.url.pathname === "/om_sophkeramik" ? "active" : ""}>
@@ -51,7 +48,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
     z-index: 10;
   }
 
-  /* Topbanneret */
   .topbanner {
     display: flex;
     justify-content: center;
@@ -64,14 +60,13 @@ import kurv from "../assets/svg-filer/kurv.svg";
     display: none;
   }
 
-  /* Navigationen */
   nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     padding: 1rem 1rem 3rem;
-    /* ikke den gradient vi har i generelt, da jeg har gjort den transperant så den kan gå over ivdeoen */
+
     background: linear-gradient(to bottom, var(--stovetbla200) 0%, var(--stovetbla200) 73%, transparent 100%);
   }
 
@@ -109,8 +104,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
     text-decoration: none;
   }
 
-  /****** BURGERMENU */
-  /* Burger-knappen: tre streger under hinanden */
   .burger {
     order: 1;
     display: flex;
@@ -163,7 +156,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
       display: block;
     }
 
-    /*BURGERMENU*/
     .burger {
       display: none;
     }
@@ -194,7 +186,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
       margin: 0;
     }
 
-    /* Menuen */
     .menu {
       display: flex;
       flex-direction: row;
@@ -203,7 +194,6 @@ import kurv from "../assets/svg-filer/kurv.svg";
       gap: 12rem;
       height: 80px;
       padding-top: 0;
-      /* ^punkterne i menuen er på en lige række */
     }
 
     .menu li {
@@ -216,14 +206,13 @@ import kurv from "../assets/svg-filer/kurv.svg";
   }
 </style>
 
-<!-- /*BURGERMENU*/ -->
 <!-- Burger menuen og dets javascript er blevet tage fra tideligere opagver -->
 <script>
   const burger = document.querySelector(".burger");
   const nav = document.querySelector("nav");
 
   function visMenu() {
-    burger.classList.toggle("active"); /* stregerne bliver til et kryds.*/
+    burger.classList.toggle("active");
     nav.classList.toggle("active");
   }
 

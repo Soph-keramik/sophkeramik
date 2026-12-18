@@ -115,7 +115,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   body {
     background-color: var(--varmelfenbenshvid50);
   }
-  /* Redigering af video */
+
   .forsidevideo {
     width: 100%;
   }
@@ -151,12 +151,12 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     padding: 1rem;
     max-height: 50vh;
     max-width: 60vw;
-    /* ^ begrænser størrelsen af popoveren i højde og bredde */
+
     width: 40ch;
     border-radius: 15px;
     line-height: 2rem;
   }
-  /* Styling af luk knap */
+
   [popover] .luk-knap {
     position: sticky;
     top: 0;
@@ -196,10 +196,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     margin-inline: auto;
     text-align: start;
   }
-  /* ^gør at max-width: 55ch; inde i global bliver overskrevet */
-  /* Teksten bliver står lige*/
 
-  /* Sektionen med "Hvad er Soph Keramik?" */
   .soph-container {
     padding-inline: 2rem;
     padding-block: 2rem;
@@ -207,7 +204,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     display: flex;
     flex-direction: column;
     justify-content: center;
-    /* Gør at teksten ligger i midten af sin boks */
   }
   .soph-sektion p {
     margin-block: 1rem;
@@ -217,14 +213,14 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     display: flex;
     gap: 16px;
     overflow-x: auto;
-    /* ^Gør det muligt at scrolle til siden*/
+
     padding-inline: 2rem;
     margin-top: 4rem;
   }
 
   .swipe-container > div {
     flex: 0 0 260px;
-    /* ^ diven holder en fast størrelse uanset skærmbredde */
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -234,7 +230,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   .swipe-container img {
     display: block;
     object-fit: cover;
-    /* ^ billedet holdet størrelsen og tilpasser skærmens bredde */
   }
 
   /* Bestseller-sektion */
@@ -269,7 +264,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     text-align: center;
   }
 
-  /* Billeder galleri under instagram sektionen */
+  /* Billeder galleri instagram sektionen */
   .billed-container {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -343,7 +338,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       padding-left: 1.5rem;
       max-width: 45ch;
     }
-    /* Hvad er soph keramik sektionen */
+
     .soph-sektion {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -354,10 +349,10 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       grid-template-columns: repeat(3, 1fr);
       gap: 4rem;
       overflow-x: visible;
-      /* ^ fjerner scroll funktionen */
+
       padding-inline: 4rem;
       max-width: 1200px;
-      /* ^ justere på containerens størrelse, så det bliver pænere */
+
       margin-inline: auto;
     }
     /**** Bestseller  *****/
@@ -366,14 +361,14 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
       align-items: flex-start;
-      /* ^Gør at sticky postion fungerer*/
+
       padding-inline: 3rem;
     }
     .bestseller-text-container {
       position: sticky;
-      /* ^teksten ruller langs ned med billedet, når man scroller */
+
       top: 100px;
-      /* ^Gør teksten ruller og sticky virker*/
+
       padding-inline: 4rem;
       line-height: 3rem;
     }
@@ -407,7 +402,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       height: auto;
     }
 
-    /* billed galleri i instasektionen */
+    /* billed galleri instasektionen */
     .billed-container img:nth-child(1) {
       grid-column: 2 / 3;
       grid-row: 1 / 2;
@@ -456,8 +451,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
         popover.showPopover();
         localStorage.setItem("medlemPopoverVist", "true");
       }, 4000);
-      // gør af at popoveren først vises efter 1,5 sekunder
-      // det sker kun hvis browseren finder popoveren, ellers sker der ikke noget
     }
   });
 </script>
