@@ -15,15 +15,12 @@ const options = {
   },
 };
 
-// tabell produkter
 const produkterResponse = await fetch(apiurl + produkterTableName, options);
 const produkterData = await produkterResponse.json();
 
-// tabell kategorier
 const kategorierResponse = await fetch(apiurl + kategorierTableName, options);
 const kategorierData = await kategorierResponse.json();
 
-// bestsellers
 const bestsellerID = [9, 1, 28, 4, 7];
 ---
 
@@ -199,7 +196,7 @@ const bestsellerID = [9, 1, 28, 4, 7];
     .infosection img {
       width: 28%;
       position: absolute;
-      /* right: -170px; */
+
       top: -60px;
     }
 

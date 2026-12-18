@@ -1,20 +1,19 @@
 ---
-// Import af sider
 import "../styles/global.css";
 import "../pages/detailview.astro";
 import "../pages/listview.astro";
 import "../pages/om_sophkeramik.astro";
 import Pagelayout from "../layout/pagelayout.astro";
-// Videoer
+
 import forsidevideo from "../assets/forside/forside-video.mp4";
 import bottomvideo from "../assets/forside/bottom-video.mp4";
-// Billeder
+
 import billed1 from "../assets/forside/haender.webp";
 import billed2 from "../assets/forside/tallerkener.webp";
 import billed3 from "../assets/forside/læs_kollektion.webp";
 import billed4 from "../assets/forside/skåle.webp";
 import billed5 from "../assets/forside/bestsellers.webp";
-// billeder til collage i sidste sektion
+
 import billed6 from "../assets/forside/efteraar-uden-baggrund.webp";
 import billed7 from "../assets/forside/ovn.webp";
 import billed8 from "../assets/forside/kopper-paa-raekke.webp";
@@ -109,13 +108,12 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   </section>
   <video class="video-bottom" src={bottomvideo} autoplay muted playsinline loop></video>
 </Pagelayout>
-<!-- Styling -->
+
 <style>
-  /* Generelt */
   body {
     background-color: var(--varmelfenbenshvid50);
   }
-  /* Redigering af video */
+
   .forsidevideo {
     width: 100%;
   }
@@ -123,7 +121,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     width: 100%;
   }
 
-  /* CTA knap - instagram */
   .instagram-knap {
     display: flex;
     justify-content: center;
@@ -134,7 +131,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   .instagram-knap:hover {
     color: var(--stovetbla900);
   }
-  /* Styling af popover */
+
   #medlem-popover {
     background-color: var(--varmelfenbenshvid50);
   }
@@ -151,12 +148,11 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     padding: 1rem;
     max-height: 50vh;
     max-width: 60vw;
-    /* ^ begrænser størrelsen af popoveren i højde og bredde */
     width: 40ch;
     border-radius: 15px;
     line-height: 2rem;
   }
-  /* Styling af luk knap */
+
   [popover] .luk-knap {
     position: sticky;
     top: 0;
@@ -195,10 +191,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   .forside-intro-sektion p {
     margin-inline: auto;
   }
-  /* ^gør at max-width: 55ch; inde i global bliver overskrevet */
-  /* Teksten bliver står lige*/
 
-  /* Sektionen med "Hvad er Soph Keramik?" */
   .soph-container {
     padding-inline: 2rem;
     padding-block: 2rem;
@@ -206,24 +199,23 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     display: flex;
     flex-direction: column;
     justify-content: center;
-    /* Gør at teksten ligger i midten af sin boks */
   }
   .soph-sektion p {
     margin-block: 1rem;
   }
-  /* swipe-container */
+
   .swipe-container {
     display: flex;
     gap: 16px;
     overflow-x: auto;
-    /* ^Gør det muligt at scrolle til siden*/
+
     padding-inline: 2rem;
     margin-top: 4rem;
   }
 
   .swipe-container > div {
     flex: 0 0 260px;
-    /* ^ diven holder en fast størrelse uanset skærmbredde */
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -233,10 +225,8 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
   .swipe-container img {
     display: block;
     object-fit: cover;
-    /* ^ billedet holdet størrelsen og tilpasser skærmens bredde */
   }
 
-  /* Bestseller-sektion */
   .bestseller-sektion {
     background-color: var(--utbrandtsierra200);
     padding-inline: 2rem;
@@ -254,7 +244,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     margin-top: 2rem;
   }
 
-  /***** Instagram-sektion *****/
   .instagram-sektion {
     padding: 2rem;
   }
@@ -268,7 +257,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     text-align: center;
   }
 
-  /* Billeder galleri under instagram sektionen */
   .billed-container {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -319,7 +307,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       margin-top: -3rem;
     }
 
-    /* Styling af popover */
     [popover] {
       max-height: 150vh;
       max-width: 100vw;
@@ -329,7 +316,7 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
     [popover] .luk-knap {
       padding: 0.5rem 1rem;
     }
-    /* Styling af første video */
+
     .forsidevideo {
       display: block;
       width: 100%;
@@ -337,37 +324,37 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       padding-top: 0;
       object-fit: contain;
     }
-    /* Hvad er soph keramik sektionen */
+
     .soph-sektion {
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
-    /* Swipe sektion */
+
     .swipe-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4rem;
       overflow-x: visible;
-      /* ^ fjerner scroll funktionen */
+
       padding-inline: 4rem;
       max-width: 1200px;
-      /* ^ justere på containerens størrelse, så det bliver pænere */
+
       margin-inline: auto;
     }
-    /**** Bestseller  *****/
+
     .bestseller-sektion {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
       align-items: flex-start;
-      /* ^Gør at sticky postion fungerer*/
+
       padding-inline: 3rem;
     }
     .bestseller-text-container {
       position: sticky;
-      /* ^teksten ruller langs ned med billedet, når man scroller */
+
       top: 100px;
-      /* ^Gør teksten ruller og sticky virker*/
+
       padding-inline: 4rem;
       line-height: 3rem;
     }
@@ -375,7 +362,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       width: 90%;
     }
 
-    /***** Instagram-sektion ******/
     .instagram-sektion {
       padding-inline: 2rem;
       padding-block: 4rem;
@@ -401,7 +387,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       height: auto;
     }
 
-    /* billed galleri i instasektionen */
     .billed-container img:nth-child(1) {
       grid-column: 2 / 3;
       grid-row: 1 / 2;
@@ -432,7 +417,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
       grid-row: 3 / 4;
     }
 
-    /* Styling af sidste video */
     .video-bottom {
       display: block;
       width: 100vw;
@@ -450,8 +434,6 @@ import billed11 from "../assets/forside/behind-the-scenes.webp";
         popover.showPopover();
         localStorage.setItem("medlemPopoverVist", "true");
       }, 4000);
-      // gør af at popoveren først vises efter 1,5 sekunder
-      // det sker kun hvis browseren finder popoveren, ellers sker der ikke noget
     }
   });
 </script>
